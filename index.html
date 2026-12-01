@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Contratos Pro</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="apple-touch-icon" href="icon.png">
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #1e293b;
+      --accent: #2563eb;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --warning: #d97706;
+      --text: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); margin: 0; padding: 0; }
+
+    /* Cabeçalho */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header h1 { font-size: 18px; color: var(--primary); margin: 0; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .badge { background: #dbeafe; color: var(--accent); font-size: 11px; padding: 3px 8px; border-radius: 12px; font-weight: 600; }
+
+    .container { max-width: 1140px; margin: 28px auto; padding: 0 20px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .section-title { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+
+    /* Botões */
+    .btn { border: none; padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.15s; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-success { background: var(--success); color: white; }
+    .btn-success:hover { background: #15803d; }
+    .btn-danger { background: var(--danger); color: white; }
+    .btn-cancel { background: #e2e8f0; color: var(--text); }
+    .btn-cancel:hover { background: #cbd5e1; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    /* Grade de Atalhos */
+    .quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 36px; }
+    .shortcut-btn {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+      text-align: left; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 14px;
+    }
+    .shortcut-btn:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 6px 15px rgba(37,99,235,0.08); }
+    .icon-box { width: 42px; height: 42px; border-radius: 10px; background: #eff6ff; color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .shortcut-info h3 { margin: 0 0 3px 0; font-size: 15px; color: var(--primary); }
+    .shortcut-info p { margin: 0; font-size: 12px; color: var(--muted); }
+
+    /* Pastas */
+    .folders-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+    .folder-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+      transition: 0.2s; cursor: pointer; position: relative;
+    }
+    .folder-card:hover { border-color: #94a3b8; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .folder-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+    .folder-actions { display: flex; gap: 6px; }
+    .action-icon { background: #f8fafc; border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; cursor: pointer; font-size: 13px; }
+    .action-icon:hover { background: #e2e8f0; }
+    .action-icon.delete:hover { background: #fee2e2; color: var(--danger); border-color: #fecaca; }
+    .folder-card h4 { margin: 0 0 6px 0; font-size: 16px; color: var(--primary); }
+    .folder-card span { font-size: 12px; color: var(--muted); }
+
+    /* Formulários e Painéis */
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    input, select, textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; color: var(--primary); }
+    textarea { min-height: 360px; font-family: inherit; line-height: 1.6; resize: vertical; }
+
+    /* Campos Extras Dinâmicos */
+    .extra-row { display: grid; grid-template-columns: 1fr 2fr auto; gap: 10px; margin-bottom: 10px; align-items: center; }
+
+    /* Tabela de Clientes */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #f8fafc; color: var(--muted); font-weight: 600; }
+
+    /* Folha A4 para Prévia e PDF */
+    .a4-preview {
+      background: white; width: 210mm; min-height: 297mm; margin: 20px auto; padding: 20mm;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1); color: #000; font-family: "Times New Roman", Times, serif;
+      font-size: 12pt; line-height: 1.6; position: relative;
+    }
+    .doc-header { text-align: center; border-bottom: 1px solid #ccc; padding-bottom: 12px; margin-bottom: 24px; }
+    .doc-header img { max-height: 75px; margin-bottom: 8px; }
+    .doc-body { white-space: pre-wrap; text-align: justify; }
+    .doc-footer { margin-top: 40px; border-top: 1px solid #ccc; padding-top: 10px; text-align: center; font-size: 10pt; color: #444; }
+    .signatures { margin-top: 60px; display: flex; justify-content: space-between; text-align: center; page-break-inside: avoid; }
+    .sig-box { width: 45%; border-top: 1px solid #000; padding-top: 6px; font-size: 11pt; }
+
+    /* Modais */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+    .modal-box { background: white; width: 100%; max-width: 460px; border-radius: 12px; padding: 24px; }
+    .modal-buttons { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+    /* Tags de Variáveis */
+    .var-box { background: #f8fafc; border: 1px solid var(--border); padding: 10px; border-radius: 8px; margin-bottom: 12px; }
+    .var-tag { display: inline-block; background: #eff6ff; color: var(--accent); border: 1px solid #bfdbfe; padding: 3px 8px; border-radius: 5px; font-size: 11px; margin: 2px; cursor: pointer; font-family: monospace; font-weight: 600; }
+    .var-tag:hover { background: #dbeafe; }
+
+    @media print {
+      body { background: white; }
+      header, .no-print { display: none !important; }
+      .container { margin: 0; padding: 0; max-width: 100%; }
+      .a4-preview { box-shadow: none; margin: 0; width: 100%; padding: 10mm; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="no-print">
+  <h1 onclick="mudarTela('home')">
+    <img src="icon.png" alt="" style="width:26px; height:26px; border-radius:6px;" onerror="this.style.display='none'">
+    Gerador de Contratos <span class="badge">Pro</span>
+  </h1>
+  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+    <button id="btnInstalarApp" class="btn btn-success" style="display:none;">📲 Instalar App</button>
+    <button class="btn btn-cancel" onclick="mudarTela('home')">🏠 Início</button>
+    <button class="btn btn-primary" onclick="mudarTela('gerador')">⚡ Gerar Contrato</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- TELA 1: INÍCIO -->
+  <div id="view-home" class="view active">
+    <div class="section-title">Acesso Rápido</div>
+    <div class="quick-grid">
+      <button class="shortcut-btn" onclick="mudarTela('gerador')">
+        <div class="icon-box">📝</div>
+        <div class="shortcut-info">
+          <h3>Gerar Contrato</h3>
+          <p>Preencher e baixar PDF</p>
+        </div>
+      </button>
+
+      <button class="shortcut-btn" onclick="mudarTela('clientes')">
+        <div class="icon-box">👥</div>
+        <div class="shortcut-info">
+          <h3>Meus Clientes</h3>
+          <p id="contadorClientes">0 cadastrados</p>
+        </div>
+      </button>
+
+      <button class="shortcut-btn" onclick="mudarTela('perfil')">
+        <div class="icon-box">🏢</div>
+        <div class="shortcut-info">
+          <h3>Meu Perfil & Logo</h3>
+          <p>Dados fixos, cabeçalho e rodapé</p>
+        </div>
+      </button>
+
+      <button class="shortcut-btn" onclick="abrirModalBackup()">
+        <div class="icon-box">💾</div>
+        <div class="shortcut-info">
+          <h3>Backup & Restaurar</h3>
+          <p>Salvar ou recuperar arquivo</p>
+        </div>
+      </button>
+    </div>
+
+    <div class="section-title">
+      <span>Pastas de Serviços & Modelos</span>
+      <button class="btn btn-primary" onclick="abrirModalPasta()">+ Nova Pasta</button>
+    </div>
+    <div class="folders-grid" id="listaPastas"></div>
+  </div>
+
+  <!-- TELA 2: GERENCIAR PASTA E MODELOS -->
+  <div id="view-pasta" class="view">
+    <div class="section-title">
+      <span id="tituloPastaAberta">Pasta</span>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-cancel" onclick="mudarTela('home')">← Voltar</button>
+        <button class="btn btn-primary" onclick="novoModelo()">+ Novo Modelo nesta Pasta</button>
+      </div>
+    </div>
+    <div id="listaModelosPasta" class="folders-grid"></div>
+
+    <div id="editorModeloBox" class="panel" style="display:none; margin-top:20px;">
+      <h3 style="margin-top:0;">Editor de Modelo de Contrato (Sem limite de cláusulas)</h3>
+      <p style="font-size:12px; color:#b45309; background:#fef3c7; padding:10px; border-radius:6px;">
+        💡 <strong>Dica:</strong> Você pode colar contratos inteiros com 10, 15 ou quantas cláusulas precisar. Clique nas etiquetas abaixo para inserir campos automáticos no texto:
+      </p>
+      <div class="var-box">
+        <div style="font-size:11px; color:var(--muted); margin-bottom:6px; font-weight:600;">DADOS PRINCIPAIS:</div>
+        <span class="var-tag" onclick="inserirVar('{{CLIENTE_NOME}}')">{{CLIENTE_NOME}}</span>
+        <span class="var-tag" onclick="inserirVar('{{CLIENTE_ESTADO_CIVIL}}')">{{CLIENTE_ESTADO_CIVIL}}</span>
+        <span class="var-tag" onclick="inserirVar('{{CLIENTE_PROFISSAO}}')">{{CLIENTE_PROFISSAO}}</span>
+        <span class="var-tag" onclick="inserirVar('{{CLIENTE_CPF}}')">{{CLIENTE_CPF}}</span>
+        <span class="var-tag" onclick="inserirVar('{{CLIENTE_ENDERECO}}')">{{CLIENTE_ENDERECO}}</span>
+        <span class="var-tag" onclick="inserirVar('{{CLIENTE_TELEFONE}}')">{{CLIENTE_TELEFONE}}</span>
+        <span class="var-tag" onclick="inserirVar('{{CLIENTE_EMAIL}}')">{{CLIENTE_EMAIL}}</span>
+        <span class="var-tag" onclick="inserirVar('{{CLIENTE_CONJUGE}}')">{{CLIENTE_CONJUGE}}</span>
+        <span class="var-tag" onclick="inserirVar('{{CLIENTE_EXTRAS}}')">{{CLIENTE_EXTRAS}}</span>
+        <span class="var-tag" onclick="inserirVar('{{LOCAL_DATA}}')">{{LOCAL_DATA}}</span>
+        <span class="var-tag" onclick="inserirVar('{{MEUS_DADOS}}')">{{MEUS_DADOS}}</span>
+      </div>
+      <div class="form-grid">
+        <div>
+          <label>Nome do Modelo</label>
+          <input type="text" id="editModeloNome" placeholder="Ex: Contrato Completo REURB (10 Cláusulas)">
+        </div>
+      </div>
+      <label>Texto Completo do Contrato</label>
+      <textarea id="editModeloTexto" placeholder="Cole ou digite aqui todas as cláusulas do seu contrato..."></textarea>
+      <div style="margin-top:14px; display:flex; gap:10px;">
+        <button class="btn btn-success" onclick="salvarModelo()">💾 Salvar Modelo</button>
+        <button class="btn btn-cancel" onclick="document.getElementById('editorModeloBox').style.display='none'">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TELA 3: GERADOR DE CONTRATO -->
+  <div id="view-gerador" class="view">
+    <div class="panel no-print">
+      <div class="section-title" style="margin-bottom:12px;">
+        <span>Preencher Contrato</span>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-primary" onclick="salvarClienteRapido()">💾 Salvar Cliente na Base</button>
+          <button class="btn btn-success" onclick="window.print()">🖨️ Gerar PDF / Imprimir</button>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label>1. Escolha a Pasta</label>
+          <select id="selPasta" onchange="carregarSelectModelos()"></select>
+        </div>
+        <div>
+          <label>2. Escolha o Modelo</label>
+          <select id="selModelo" onchange="atualizarPreview()"></select>
+        </div>
+        <div>
+          <label>3. Puxar Cliente Cadastrado</label>
+          <select id="selCliente" onchange="preencherDadosCliente()"></select>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div><label>Nome Completo do Cliente</label><input type="text" id="cNome" oninput="atualizarPreview()"></div>
+        <div><label>Estado Civil</label><input type="text" id="cCivil" oninput="atualizarPreview()"></div>
+        <div><label>Cônjuge / Casado(a) com (Opcional)</label><input type="text" id="cConjuge" placeholder="Nome e CPF do cônjuge" oninput="atualizarPreview()"></div>
+        <div><label>Profissão</label><input type="text" id="cProf" oninput="atualizarPreview()"></div>
+        <div><label>CPF / CNPJ</label><input type="text" id="cCpf" oninput="atualizarPreview()"></div>
+        <div><label>E-mail</label><input type="email" id="cEmail" oninput="atualizarPreview()"></div>
+        <div><label>Telefone para Contato</label><input type="text" id="cTel" oninput="atualizarPreview()"></div>
+        <div><label>Endereço Residencial</label><input type="text" id="cEnd" oninput="atualizarPreview()"></div>
+        <div><label>Local e Data da Assinatura</label><input type="text" id="cLocalData" oninput="atualizarPreview()"></div>
+      </div>
+
+      <div style="margin-top:10px; border-top:1px solid var(--border); padding-top:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <label style="margin:0;">Informações Complementares deste Contrato (Ex: Matrícula, Valor, Área, Prazo)</label>
+          <button type="button" class="btn btn-cancel btn-sm" onclick="adicionarCampoExtra('geradorExtras')">+ Adicionar Campo Extra</button>
+        </div>
+        <div id="geradorExtras"></div>
+      </div>
+    </div>
+
+    <div class="a4-preview">
+      <div class="doc-header">
+        <img id="prevLogo" src="" alt="" style="display:none;">
+        <div id="prevCabecalho" style="font-weight:bold; font-size:13pt;"></div>
+      </div>
+      <div class="doc-body" id="prevCorpo"></div>
+      <div class="signatures">
+        <div class="sig-box" id="sigContratado">CONTRATADO</div>
+        <div class="sig-box" id="sigContratante">CONTRATANTE</div>
+      </div>
+      <div class="doc-footer" id="prevRodape"></div>
+    </div>
+  </div>
+
+  <!-- TELA 4: CADASTRO DE CLIENTES -->
+  <div id="view-clientes" class="view">
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 id="tituloFormCliente" style="margin:0;">Cadastrar Novo Cliente</h3>
+        <button id="btnCancelarEdicaoCliente" class="btn btn-cancel btn-sm" style="display:none;" onclick="limparFormCliente()">Cancelar Edição</button>
+      </div>
+      <div class="form-grid">
+        <div><label>Nome Completo *</label><input type="text" id="ncNome"></div>
+        <div><label>Estado Civil</label><input type="text" id="ncCivil" placeholder="Ex: Casado(a)"></div>
+        <div><label>Casado(a) com / Cônjuge</label><input type="text" id="ncConjuge" placeholder="Nome e CPF do cônjuge (se houver)"></div>
+        <div><label>Profissão</label><input type="text" id="ncProf"></div>
+        <div><label>CPF / CNPJ</label><input type="text" id="ncCpf"></div>
+        <div><label>E-mail</label><input type="email" id="ncEmail" placeholder="cliente@email.com"></div>
+        <div><label>Telefone</label><input type="text" id="ncTel"></div>
+        <div><label>Endereço Residencial</label><input type="text" id="ncEnd"></div>
+      </div>
+
+      <div style="margin-bottom:16px; background:#f8fafc; padding:12px; border-radius:8px; border:1px solid var(--border);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <label style="margin:0;">Campos Personalizados do Cliente (Opcional — Ex: Matrícula, Lote, Quadra, RG)</label>
+          <button type="button" class="btn btn-primary btn-sm" onclick="adicionarCampoExtra('clienteExtras')">+ Acrescentar Informação</button>
+        </div>
+        <div id="clienteExtras"></div>
+      </div>
+
+      <button class="btn btn-success" id="btnSalvarCliente" onclick="salvarCliente()">💾 Salvar Cliente</button>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+        <h3 style="margin:0;">Lista de Clientes Salvos</h3>
+        <input type="text" id="buscaCliente" placeholder="🔍 Buscar por nome ou CPF..." style="max-width:260px;" oninput="renderizarClientes()">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Nome</th><th>CPF</th><th>E-mail / Tel</th><th>Infos Extras</th><th>Ações</th></tr>
+          </thead>
+          <tbody id="tabelaClientes"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TELA 5: MEU PERFIL & LOGO -->
+  <div id="view-perfil" class="view">
+    <div class="panel">
+      <h3 style="margin-top:0;">Meus Dados Profissionais (Contratado)</h3>
+      <div class="form-grid">
+        <div><label>Seu Nome Completo / Razão Social</label><input type="text" id="pNome"></div>
+        <div><label>CPF / CNPJ e Registro (CREA/CFT)</label><input type="text" id="pDoc"></div>
+        <div><label>Qualificação Completa (usado em {{MEUS_DADOS}})</label><input type="text" id="pQualificacao" placeholder="Ex: brasileiro, casado, engenheiro agrimensor, CREA..."></div>
+      </div>
+
+      <h3>Logo, Cabeçalho e Rodapé</h3>
+      <div class="form-grid">
+        <div>
+          <label>Caminho da Logo no GitHub (Padrão: icon.png)</label>
+          <input type="text" id="pLogoUrl" placeholder="icon.png">
+        </div>
+        <div>
+          <label>Ou selecione uma imagem do dispositivo</label>
+          <input type="file" accept="image/*" onchange="uploadLogo(event)">
+        </div>
+      </div>
+      <div class="form-grid">
+        <div><label>Texto do Cabeçalho</label><input type="text" id="pCabecalho" placeholder="Ex: TOPOGRAFIA & GEORREFERENCIAMENTO"></div>
+        <div><label>Texto do Rodapé</label><input type="text" id="pRodape" placeholder="Ex: Rua Exemplo, 123 - Tel: (43) 99999-9999"></div>
+      </div>
+
+      <button class="btn btn-success" onclick="salvarPerfil()">💾 Salvar Configurações</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL GERAL -->
+<div class="modal-overlay" id="modalBox">
+  <div class="modal-box">
+    <h3 id="modalTitulo" style="margin-top:0;"></h3>
+    <p id="modalTexto" style="font-size:14px; color:var(--muted); line-height:1.5;"></p>
+    <input type="text" id="modalInput" style="display:none; margin-top:10px;">
+    <div class="modal-buttons">
+      <button class="btn btn-cancel" onclick="fecharModal()">Cancelar</button>
+      <button class="btn btn-primary" id="modalConfirmar">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE BACKUP E RESTAURAÇÃO -->
+<div class="modal-overlay" id="modalBackup">
+  <div class="modal-box">
+    <h3 style="margin-top:0;">💾 Backup e Restauração de Dados</h3>
+    <p style="font-size:13px; color:var(--muted); line-height:1.5;">
+      Guarde uma cópia de segurança dos seus clientes, pastas e modelos. Caso troque de celular/computador ou reinstale o app, basta selecionar o arquivo salvo abaixo.
+    </p>
+    <div style="background:#f8fafc; padding:14px; border-radius:8px; border:1px solid var(--border); margin-bottom:14px;">
+      <strong style="font-size:13px; display:block; margin-bottom:6px;">1. Salvar Cópia de Segurança</strong>
+      <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="exportarBackup()">⬇️ Baixar Arquivo de Backup (.JSON)</button>
+    </div>
+    <div style="background:#f8fafc; padding:14px; border-radius:8px; border:1px solid var(--border);">
+      <strong style="font-size:13px; display:block; margin-bottom:6px;">2. Restaurar de um Arquivo Salvo</strong>
+      <input type="file" id="inputRestaurarBackup" accept=".json,application/json" style="display:none;" onchange="importarBackup(event)">
+      <button class="btn btn-success" style="width:100%; justify-content:center;" onclick="document.getElementById('inputRestaurarBackup').click()">📂 Buscar Arquivo no Dispositivo</button>
+    </div>
+    <div class="modal-buttons">
+      <button class="btn btn-cancel" onclick="document.getElementById('modalBackup').style.display='none'">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // PWA SERVICE WORKER & INSTALAÇÃO
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  let deferredPrompt;
+  const btnInstalar = document.getElementById('btnInstalarApp');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    btnInstalar.style.display = 'inline-flex';
+  });
+
+  btnInstalar.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      btnInstalar.style.display = 'none';
+    }
+  });
+
+  // BANCO DE DADOS LOCAL
+  const modeloPadrao10Clausulas = `CONTRATO DE PRESTAÇÃO DE SERVIÇOS TÉCNICOS
+
+CONTRATANTE: {{CLIENTE_NOME}}, {{CLIENTE_ESTADO_CIVIL}}, {{CLIENTE_PROFISSAO}}, portador(a) do CPF nº {{CLIENTE_CPF}}, e-mail {{CLIENTE_EMAIL}}, telefone {{CLIENTE_TELEFONE}}, residente e domiciliado(a) na {{CLIENTE_ENDERECO}}. {{CLIENTE_CONJUGE}} {{CLIENTE_EXTRAS}}
+
+CONTRATADO: {{MEUS_DADOS}}.
+
+As partes acima identificadas têm, entre si, justo e acertado o presente Contrato de Prestação de Serviços Técnicos, que se regerá pelas cláusulas seguintes:
+
+CLÁUSULA 1ª - DO OBJETO
+O presente contrato tem por objeto a prestação de serviços técnicos especializados de levantamento topográfico, georreferenciamento e elaboração de peças técnicas para fins de Regularização Fundiária Urbana (REURB).
+
+CLÁUSULA 2ª - DAS OBRIGAÇÕES DO CONTRATADO
+O CONTRATADO obriga-se a executar os serviços com rigor técnico, observando as normas da ABNT e a legislação vigente, entregando plantas, memoriais descritivos e a respectiva Anotação/Termo de Responsabilidade Técnica (ART/TRT).
+
+CLÁUSULA 3ª - DAS OBRIGAÇÕES DO CONTRATANTE
+Caberá ao CONTRATANTE fornecer toda a documentação do imóvel disponível, garantir o livre acesso da equipe técnica à área objeto do levantamento e efetuar os pagamentos nas datas acordadas.
+
+CLÁUSULA 4ª - DO PRAZO DE EXECUÇÃO
+Os serviços serão executados e entregues no prazo estipulado entre as partes, contado a partir da assinatura deste instrumento e da disponibilização do acesso ao imóvel.
+
+CLÁUSULA 5ª - DO VALOR E FORMA DE PAGAMENTO
+Pelos serviços prestados, o CONTRATANTE pagará ao CONTRATADO o valor e condições estabelecidos na proposta comercial vinculada a este contrato.
+
+CLÁUSULA 6ª - DAS TAXAS E EMOLUMENTOS
+Não estão incluídas no valor dos honorários técnicos quaisquer taxas municipais, estaduais, federais, custas cartorárias ou emolumentos de registro.
+
+CLÁUSULA 7ª - DAS ALTERAÇÕES DE PROJETO
+Eventuais modificações solicitadas pelo CONTRATANTE após a conclusão do levantamento de campo poderão gerar aditivo de prazo e de honorários técnicos.
+
+CLÁUSULA 8ª - DA RESCISÃO
+O presente contrato poderá ser rescindido por qualquer das partes mediante aviso prévio por escrito, ficando assegurado ao CONTRATADO o recebimento proporcional pelos serviços já executados até a data da rescisão.
+
+CLÁUSULA 9ª - DA CONFIDENCIALIDADE E LGPD
+As partes comprometem-se a manter sigilo sobre documentos e dados pessoais compartilhados, utilizando-os exclusivamente para a execução do objeto deste contrato, nos termos da Lei Geral de Proteção de Dados (Lei nº 13.709/2018).
+
+CLÁUSULA 10ª - DO FORO
+Para dirimir quaisquer controvérsias oriundas deste contrato, as partes elegem o foro da Comarca de Santo Antônio da Platina - PR, renunciando a qualquer outro, por mais privilegiado que seja.
+
+E, por estarem assim justos e contratados, firmam o presente instrumento em 02 (duas) vias de igual teor e forma.
+
+{{LOCAL_DATA}}.`;
+
+  let db = JSON.parse(localStorage.getItem('docgen_db')) || {
+    perfil: {
+      nome: "SEU NOME PROFISSIONAL",
+      doc: "CPF/CNPJ e Registro",
+      qualificacao: "brasileiro, engenheiro/técnico, inscrito no CPF nº 000.000.000-00, residente e domiciliado em...",
+      logo: "icon.png",
+      cabecalho: "SERVIÇOS TÉCNICOS DE ENGENHARIA E TOPOGRAFIA",
+      rodape: "Documento gerado eletronicamente"
+    },
+    pastas: [
+      {
+        id: 1,
+        nome: "Serviços Técnicos de Georreferenciamento REURB",
+        modelos: [
+          {
+            id: 101,
+            nome: "Contrato Completo REURB (10 Cláusulas)",
+            texto: modeloPadrao10Clausulas
+          }
+        ]
+      }
+    ],
+    clientes: []
+  };
+
+  let pastaAtualId = null;
+  let modeloEditandoId = null;
+  let clienteEditandoId = null;
+
+  function salvarDB() {
+    localStorage.setItem('docgen_db', JSON.stringify(db));
+    atualizarContadores();
+  }
+
+  function mudarTela(tela) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + tela).classList.add('active');
+    if (tela === 'home') renderizarPastas();
+    if (tela === 'clientes') renderizarClientes();
+    if (tela === 'perfil') carregarPerfilForm();
+    if (tela === 'gerador') iniciarGerador();
+  }
+
+  function atualizarContadores() {
+    document.getElementById('contadorClientes').innerText = `${db.clientes.length} cadastrado(s)`;
+  }
+
+  // CAMPOS EXTRAS DINÂMICOS
+  function adicionarCampoExtra(containerId, chave = '', valor = '') {
+    const container = document.getElementById(containerId);
+    const row = document.createElement('div');
+    row.className = 'extra-row';
+    row.innerHTML = `
+      <input type="text" class="extra-key" placeholder="Ex: Matrícula / Valor" value="${chave}" oninput="if('${containerId}'==='geradorExtras') atualizarPreview()">
+      <input type="text" class="extra-val" placeholder="Ex: 12.345 / R$ 2.500,00" value="${valor}" oninput="if('${containerId}'==='geradorExtras') atualizarPreview()">
+      <button type="button" class="action-icon delete" onclick="this.parentElement.remove(); if('${containerId}'==='geradorExtras') atualizarPreview()">✕</button>
+    `;
+    container.appendChild(row);
+  }
+
+  function lerCamposExtras(containerId) {
+    const rows = document.querySelectorAll(`#${containerId} .extra-row`);
+    const lista = [];
+    rows.forEach(r => {
+      const k = r.querySelector('.extra-key').value.trim();
+      const v = r.querySelector('.extra-val').value.trim();
+      if (k || v) lista.push({ chave: k, valor: v });
+    });
+    return lista;
+  }
+
+  // PASTAS
+  function renderizarPastas() {
+    const grid = document.getElementById('listaPastas');
+    grid.innerHTML = '';
+    db.pastas.forEach(p => {
+      const div = document.createElement('div');
+      div.className = 'folder-card';
+      div.onclick = (e) => { if (!e.target.closest('.action-icon')) abrirPasta(p.id); };
+      div.innerHTML = `
+        <div class="folder-header">
+          <div style="font-size:26px;">📁</div>
+          <div class="folder-actions">
+            <button class="action-icon" title="Editar" onclick="editarPasta(${p.id})">✏️</button>
+            <button class="action-icon delete" title="Apagar" onclick="apagarPasta(${p.id})">🗑️</button>
+          </div>
+        </div>
+        <h4>${p.nome}</h4>
+        <span>${p.modelos.length} modelo(s)</span>
+      `;
+      grid.appendChild(div);
+    });
+  }
+
+  function abrirModalPasta() {
+    abrirModal("Nova Pasta", "Digite o nome da categoria de serviço:", true, "", (val) => {
+      if (val.trim()) {
+        db.pastas.push({ id: Date.now(), nome: val.trim(), modelos: [] });
+        salvarDB(); renderizarPastas();
+      }
+    });
+  }
+
+  function editarPasta(id) {
+    const p = db.pastas.find(x => x.id === id);
+    abrirModal("Editar Nome da Pasta", "⚠️ Atenção: Isso renomeará a pasta para todos os modelos vinculados.", true, p.nome, (val) => {
+      if (val.trim()) { p.nome = val.trim(); salvarDB(); renderizarPastas(); }
+    });
+  }
+
+  function apagarPasta(id) {
+    const p = db.pastas.find(x => x.id === id);
+    abrirModal("⚠️ Confirmar Exclusão", `Tem certeza que deseja apagar a pasta "${p.nome}" e todos os seus modelos? Esta ação não pode ser desfeita.`, false, "", () => {
+      db.pastas = db.pastas.filter(x => x.id !== id);
+      salvarDB(); renderizarPastas();
+    }, true);
+  }
+
+  // MODELOS
+  function abrirPasta(id) {
+    pastaAtualId = id;
+    const p = db.pastas.find(x => x.id === id);
+    document.getElementById('tituloPastaAberta').innerText = "📁 " + p.nome;
+    document.getElementById('editorModeloBox').style.display = 'none';
+    renderizarModelos();
+    mudarTela('pasta');
+  }
+
+  function renderizarModelos() {
+    const p = db.pastas.find(x => x.id === pastaAtualId);
+    const grid = document.getElementById('listaModelosPasta');
+    grid.innerHTML = '';
+    p.modelos.forEach(m => {
+      const div = document.createElement('div');
+      div.className = 'folder-card';
+      div.onclick = (e) => { if (!e.target.closest('.action-icon')) editarModelo(m.id); };
+      div.innerHTML = `
+        <div class="folder-header">
+          <div style="font-size:24px;">📄</div>
+          <div class="folder-actions">
+            <button class="action-icon" onclick="editarModelo(${m.id})">✏️</button>
+            <button class="action-icon delete" onclick="apagarModelo(${m.id})">🗑️</button>
+          </div>
+        </div>
+        <h4>${m.nome}</h4>
+        <span>Clique para editar as cláusulas</span>
+      `;
+      grid.appendChild(div);
+    });
+  }
+
+  function novoModelo() {
+    modeloEditandoId = null;
+    document.getElementById('editModeloNome').value = '';
+    document.getElementById('editModeloTexto').value = '';
+    document.getElementById('editorModeloBox').style.display = 'block';
+    document.getElementById('editorModeloBox').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function editarModelo(id) {
+    const p = db.pastas.find(x => x.id === pastaAtualId);
+    const m = p.modelos.find(x => x.id === id);
+    modeloEditandoId = id;
+    document.getElementById('editModeloNome').value = m.nome;
+    document.getElementById('editModeloTexto').value = m.texto;
+    document.getElementById('editorModeloBox').style.display = 'block';
+    document.getElementById('editorModeloBox').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function salvarModelo() {
+    const nome = document.getElementById('editModeloNome').value.trim();
+    const texto = document.getElementById('editModeloTexto').value;
+    if (!nome) return alert("Digite um nome para o modelo.");
+    const p = db.pastas.find(x => x.id === pastaAtualId);
+
+    if (modeloEditandoId) {
+      abrirModal("⚠️ Salvar Alterações", "Deseja sobrescrever este modelo de contrato com o novo texto?", false, "", () => {
+        const m = p.modelos.find(x => x.id === modeloEditandoId);
+        m.nome = nome; m.texto = texto;
+        salvarDB(); renderizarModelos();
+        document.getElementById('editorModeloBox').style.display = 'none';
+      });
+    } else {
+      p.modelos.push({ id: Date.now(), nome, texto });
+      salvarDB(); renderizarModelos();
+      document.getElementById('editorModeloBox').style.display = 'none';
+    }
+  }
+
+  function apagarModelo(id) {
+    const p = db.pastas.find(x => x.id === pastaAtualId);
+    abrirModal("⚠️ Apagar Modelo", "Tem certeza que deseja excluir este modelo permanentemente?", false, "", () => {
+      p.modelos = p.modelos.filter(x => x.id !== id);
+      salvarDB(); renderizarModelos();
+    }, true);
+  }
+
+  function inserirVar(tag) {
+    const ta = document.getElementById('editModeloTexto');
+    const start = ta.selectionStart;
+    ta.value = ta.value.substring(0, start) + tag + ta.value.substring(ta.selectionEnd);
+    ta.focus();
+  }
+
+  // GERADOR
+  function iniciarGerador() {
+    const selPasta = document.getElementById('selPasta');
+    selPasta.innerHTML = db.pastas.map(p => `<option value="${p.id}">${p.nome}</option>`).join('');
+    
+    const selCliente = document.getElementById('selCliente');
+    selCliente.innerHTML = `<option value="">-- Digitar manualmente --</option>` + 
+      db.clientes.map(c => `<option value="${c.id}">${c.nome} ${c.cpf ? '('+c.cpf+')' : ''}</option>`).join('');
+
+    const hoje = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+    if (!document.getElementById('cLocalData').value) {
+      document.getElementById('cLocalData').value = `Santo Antônio da Platina - PR, ${hoje}`;
+    }
+    carregarSelectModelos();
+  }
+
+  function carregarSelectModelos() {
+    const pId = Number(document.getElementById('selPasta').value);
+    const p = db.pastas.find(x => x.id === pId);
+    const selModelo = document.getElementById('selModelo');
+    selModelo.innerHTML = p ? p.modelos.map(m => `<option value="${m.id}">${m.nome}</option>`).join('') : '';
+    atualizarPreview();
+  }
+
+  function preencherDadosCliente() {
+    const cId = Number(document.getElementById('selCliente').value);
+    const c = db.clientes.find(x => x.id === cId);
+    const extrasContainer = document.getElementById('geradorExtras');
+    extrasContainer.innerHTML = '';
+
+    if (c) {
+      document.getElementById('cNome').value = c.nome || '';
+      document.getElementById('cCivil').value = c.civil || '';
+      document.getElementById('cConjuge').value = c.conjuge || '';
+      document.getElementById('cProf').value = c.prof || '';
+      document.getElementById('cCpf').value = c.cpf || '';
+      document.getElementById('cEmail').value = c.email || '';
+      document.getElementById('cTel').value = c.tel || '';
+      document.getElementById('cEnd').value = c.end || '';
+      if (c.extras && c.extras.length) {
+        c.extras.forEach(ex => adicionarCampoExtra('geradorExtras', ex.chave, ex.valor));
+      }
+      atualizarPreview();
+    }
+  }
+
+  function salvarClienteRapido() {
+    const nome = document.getElementById('cNome').value.trim();
+    if (!nome) return alert("Preencha pelo menos o Nome do Cliente para salvar.");
+    db.clientes.push({
+      id: Date.now(),
+      nome,
+      civil: document.getElementById('cCivil').value,
+      conjuge: document.getElementById('cConjuge').value,
+      prof: document.getElementById('cProf').value,
+      cpf: document.getElementById('cCpf').value,
+      email: document.getElementById('cEmail').value,
+      tel: document.getElementById('cTel').value,
+      end: document.getElementById('cEnd').value,
+      extras: lerCamposExtras('geradorExtras')
+    });
+    salvarDB();
+    iniciarGerador();
+    alert(`Cliente "${nome}" salvo na sua lista!`);
+  }
+
+  function atualizarPreview() {
+    const pId = Number(document.getElementById('selPasta').value);
+    const mId = Number(document.getElementById('selModelo').value);
+    const p = db.pastas.find(x => x.id === pId);
+    const m = p ? p.modelos.find(x => x.id === mId) : null;
+
+    const logoImg = document.getElementById('prevLogo');
+    if (db.perfil.logo) { logoImg.src = db.perfil.logo; logoImg.style.display = 'inline-block'; }
+    else { logoImg.style.display = 'none'; }
+
+    document.getElementById('prevCabecalho').innerText = db.perfil.cabecalho;
+    document.getElementById('prevRodape').innerText = db.perfil.rodape;
+    document.getElementById('sigContratado').innerHTML = `<strong>${db.perfil.nome}</strong><br>${db.perfil.doc}`;
+    document.getElementById('sigContratante').innerHTML = `<strong>${document.getElementById('cNome').value || 'CONTRATANTE'}</strong><br>CPF: ${document.getElementById('cCpf').value}`;
+
+    if (!m) { document.getElementById('prevCorpo').innerText = "Selecione ou crie um modelo na pasta."; return; }
+
+    const conjugeVal = document.getElementById('cConjuge').value.trim();
+    const conjugeTexto = conjugeVal ? `Casado(a) com ${conjugeVal}.` : '';
+
+    const extrasArr = lerCamposExtras('geradorExtras');
+    const extrasTexto = extrasArr.length
+      ? extrasArr.map(e => `${e.chave ? e.chave + ': ' : ''}${e.valor}`).join(' | ')
+      : '';
+
+    let texto = m.texto
+      .replaceAll('{{CLIENTE_NOME}}', document.getElementById('cNome').value || '[NOME DO CLIENTE]')
+      .replaceAll('{{CLIENTE_ESTADO_CIVIL}}', document.getElementById('cCivil').value || '[ESTADO CIVIL]')
+      .replaceAll('{{CLIENTE_CONJUGE}}', conjugeTexto)
+      .replaceAll('{{CLIENTE_PROFISSAO}}', document.getElementById('cProf').value || '[PROFISSÃO]')
+      .replaceAll('{{CLIENTE_CPF}}', document.getElementById('cCpf').value || '[CPF]')
+      .replaceAll('{{CLIENTE_EMAIL}}', document.getElementById('cEmail').value || '[E-MAIL]')
+      .replaceAll('{{CLIENTE_ENDERECO}}', document.getElementById('cEnd').value || '[ENDEREÇO]')
+      .replaceAll('{{CLIENTE_TELEFONE}}', document.getElementById('cTel').value || '[TELEFONE]')
+      .replaceAll('{{CLIENTE_EXTRAS}}', extrasTexto)
+      .replaceAll('{{LOCAL_DATA}}', document.getElementById('cLocalData').value || '[LOCAL E DATA]')
+      .replaceAll('{{MEUS_DADOS}}', db.perfil.qualificacao);
+
+    document.getElementById('prevCorpo').innerText = texto;
+  }
+
+  // CLIENTES CRUD
+  function salvarCliente() {
+    const nome = document.getElementById('ncNome').value.trim();
+    if (!nome) return alert("Informe o nome do cliente.");
+
+    const dados = {
+      id: clienteEditandoId || Date.now(),
+      nome,
+      civil: document.getElementById('ncCivil').value,
+      conjuge: document.getElementById('ncConjuge').value,
+      prof: document.getElementById('ncProf').value,
+      cpf: document.getElementById('ncCpf').value,
+      email: document.getElementById('ncEmail').value,
+      tel: document.getElementById('ncTel').value,
+      end: document.getElementById('ncEnd').value,
+      extras: lerCamposExtras('clienteExtras')
+    };
+
+    if (clienteEditandoId) {
+      const idx = db.clientes.findIndex(x => x.id === clienteEditandoId);
+      db.clientes[idx] = dados;
+    } else {
+      db.clientes.push(dados);
+    }
+
+    limparFormCliente();
+    salvarDB();
+    renderizarClientes();
+  }
+
+  function editarCliente(id) {
+    const c = db.clientes.find(x => x.id === id);
+    if (!c) return;
+    clienteEditandoId = id;
+    document.getElementById('tituloFormCliente').innerText = "✏️ Editando Cliente: " + c.nome;
+    document.getElementById('btnCancelarEdicaoCliente').style.display = 'inline-flex';
+    document.getElementById('ncNome').value = c.nome || '';
+    document.getElementById('ncCivil').value = c.civil || '';
+    document.getElementById('ncConjuge').value = c.conjuge || '';
+    document.getElementById('ncProf').value = c.prof || '';
+    document.getElementById('ncCpf').value = c.cpf || '';
+    document.getElementById('ncEmail').value = c.email || '';
+    document.getElementById('ncTel').value = c.tel || '';
+    document.getElementById('ncEnd').value = c.end || '';
+
+    const container = document.getElementById('clienteExtras');
+    container.innerHTML = '';
+    if (c.extras) c.extras.forEach(ex => adicionarCampoExtra('clienteExtras', ex.chave, ex.valor));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function limparFormCliente() {
+    clienteEditandoId = null;
+    document.getElementById('tituloFormCliente').innerText = "Cadastrar Novo Cliente";
+    document.getElementById('btnCancelarEdicaoCliente').style.display = 'none';
+    ['ncNome','ncCivil','ncConjuge','ncProf','ncCpf','ncEmail','ncTel','ncEnd'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('clienteExtras').innerHTML = '';
+  }
+
+  function renderizarClientes() {
+    const filtro = (document.getElementById('buscaCliente')?.value || '').toLowerCase();
+    const tbody = document.getElementById('tabelaClientes');
+    const filtrados = db.clientes.filter(c =>
+      c.nome.toLowerCase().includes(filtro) || (c.cpf && c.cpf.toLowerCase().includes(filtro))
+    );
+
+    tbody.innerHTML = filtrados.map(c => {
+      const extrasResumo = [
+        c.conjuge ? `Cônjuge: ${c.conjuge}` : '',
+        ...(c.extras || []).map(e => `${e.chave}: ${e.valor}`)
+      ].filter(Boolean).join(' • ');
+
+      return `
+        <tr>
+          <td><strong>${c.nome}</strong><br><span style="font-size:11px; color:var(--muted);">${c.prof || ''}</span></td>
+          <td>${c.cpf || '-'}</td>
+          <td>${c.email || ''}<br><span style="font-size:11px; color:var(--muted);">${c.tel || ''}</span></td>
+          <td style="font-size:12px; color:var(--muted); max-width:220px;">${extrasResumo || '-'}</td>
+          <td>
+            <button class="action-icon" title="Editar" onclick="editarCliente(${c.id})">✏️</button>
+            <button class="action-icon delete" title="Apagar" onclick="apagarCliente(${c.id})">🗑️</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function apagarCliente(id) {
+    abrirModal("⚠️ Remover Cliente", "Deseja excluir este cliente da sua lista salva?", false, "", () => {
+      db.clientes = db.clientes.filter(x => x.id !== id);
+      salvarDB(); renderizarClientes();
+    }, true);
+  }
+
+  // PERFIL E BACKUP
+  function carregarPerfilForm() {
+    document.getElementById('pNome').value = db.perfil.nome;
+    document.getElementById('pDoc').value = db.perfil.doc;
+    document.getElementById('pQualificacao').value = db.perfil.qualificacao;
+    document.getElementById('pLogoUrl').value = db.perfil.logo;
+    document.getElementById('pCabecalho').value = db.perfil.cabecalho;
+    document.getElementById('pRodape').value = db.perfil.rodape;
+  }
+
+  function uploadLogo(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => { document.getElementById('pLogoUrl').value = reader.result; };
+    reader.readAsDataURL(file);
+  }
+
+  function salvarPerfil() {
+    db.perfil = {
+      nome: document.getElementById('pNome').value,
+      doc: document.getElementById('pDoc').value,
+      qualificacao: document.getElementById('pQualificacao').value,
+      logo: document.getElementById('pLogoUrl').value,
+      cabecalho: document.getElementById('pCabecalho').value,
+      rodape: document.getElementById('pRodape').value
+    };
+    salvarDB();
+    alert("Configurações salvas com sucesso!");
+  }
+
+  function abrirModalBackup() {
+    document.getElementById('modalBackup').style.display = 'flex';
+  }
+
+  function exportarBackup() {
+    const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `backup-meuscontratos-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+  }
+
+  function importarBackup(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const dados = JSON.parse(reader.result);
+        if (!dados.pastas || !dados.clientes) throw new Error("Arquivo inválido");
+        db = dados;
+        salvarDB();
+        document.getElementById('modalBackup').style.display = 'none';
+        alert(`Backup restaurado com sucesso! (${db.clientes.length} clientes e ${db.pastas.length} pastas carregados)`);
+        mudarTela('home');
+      } catch (err) {
+        alert("Erro ao ler o arquivo. Certifique-se de selecionar um backup .JSON válido gerado pelo app.");
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  }
+
+  // MODAL GERAL
+  function abrirModal(titulo, texto, comInput, valorInput, callback, perigo = false) {
+    document.getElementById('modalTitulo').innerText = titulo;
+    document.getElementById('modalTexto').innerText = texto;
+    const inp = document.getElementById('modalInput');
+    inp.style.display = comInput ? 'block' : 'none';
+    inp.value = valorInput;
+    const btn = document.getElementById('modalConfirmar');
+    btn.className = perigo ? 'btn btn-danger' : 'btn btn-primary';
+    btn.onclick = () => { callback(inp.value); fecharModal(); };
+    document.getElementById('modalBox').style.display = 'flex';
+  }
+
+  function fecharModal() {
+    document.getElementById('modalBox').style.display = 'none';
+  }
+
+  // INICIALIZAR
+  renderizarPastas();
+  atualizarContadores();
+</script>
+
+</body>
+</html>
