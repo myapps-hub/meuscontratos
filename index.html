@@ -1014,7 +1014,11 @@
       .replaceAll('{{LOCAL_DATA}}', document.getElementById('cLocalData').value || 'Jaboti/PR, ____ de ______________ de 202__')
       .replaceAll('{{MEUS_DADOS}}', db.perfil.qualificacao);
 
-    document.getElementById('prevCorpo').innerText = texto;
+    const textoFormatado = texto
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+document.getElementById('prevCorpo').innerHTML = textoFormatado;
+
   }
   function salvarCliente() {
     const nome = document.getElementById('ncNome').value.trim();
