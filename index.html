@@ -19,12 +19,12 @@
       --text: #334155;
       --muted: #64748b;
       --border: #e2e8f0;
+      --eng-green: #6b8e23;
     }
 
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); margin: 0; padding: 0; }
 
-    /* Cabeçalho */
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
@@ -47,7 +47,6 @@
 
     .section-title { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 
-    /* Botões */
     .btn { border: none; padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.15s; display: inline-flex; align-items: center; gap: 6px; }
     .btn-primary { background: var(--accent); color: white; }
     .btn-primary:hover { background: #1d4ed8; }
@@ -58,7 +57,6 @@
     .btn-cancel:hover { background: #cbd5e1; }
     .btn-sm { padding: 5px 10px; font-size: 12px; }
 
-    /* Grade de Atalhos */
     .quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 36px; }
     .shortcut-btn {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
@@ -69,7 +67,6 @@
     .shortcut-info h3 { margin: 0 0 3px 0; font-size: 15px; color: var(--primary); }
     .shortcut-info p { margin: 0; font-size: 12px; color: var(--muted); }
 
-    /* Pastas */
     .folders-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
     .folder-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
@@ -84,50 +81,60 @@
     .folder-card h4 { margin: 0 0 6px 0; font-size: 16px; color: var(--primary); }
     .folder-card span { font-size: 12px; color: var(--muted); }
 
-    /* Formulários e Painéis */
     .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .sub-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 16px; }
+    .sub-box-title { font-size: 12px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.04em; margin: 0 0 12px 0; }
     label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
-    input, select, textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; color: var(--primary); }
-    textarea { min-height: 360px; font-family: inherit; line-height: 1.6; resize: vertical; }
+    input, select, textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; color: var(--primary); background: #fff; }
+    textarea { min-height: 400px; font-family: inherit; line-height: 1.6; resize: vertical; }
 
-    /* Campos Extras Dinâmicos */
     .extra-row { display: grid; grid-template-columns: 1fr 2fr auto; gap: 10px; margin-bottom: 10px; align-items: center; }
 
-    /* Tabela de Clientes */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
     th { background: #f8fafc; color: var(--muted); font-weight: 600; }
 
-    /* Folha A4 para Prévia e PDF */
+    /* Folha A4 para Prévia e PDF (Padrão Papel Timbrado) */
     .a4-preview {
-      background: white; width: 210mm; min-height: 297mm; margin: 20px auto; padding: 20mm;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.1); color: #000; font-family: "Times New Roman", Times, serif;
-      font-size: 12pt; line-height: 1.6; position: relative;
+      background: white;
+      width: 210mm;
+      min-height: 297mm;
+      margin: 20px auto;
+      padding: 16mm 20mm 18mm 20mm;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      color: #000;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.55;
+      position: relative;
     }
-    .doc-header { text-align: center; border-bottom: 1px solid #ccc; padding-bottom: 12px; margin-bottom: 24px; }
-    .doc-header img { max-height: 75px; margin-bottom: 8px; }
+    .letterhead-top { display: flex; align-items: center; justify-content: space-between; position: relative; padding-bottom: 6px; }
+    .letterhead-text { flex: 1; text-align: center; }
+    .letterhead-name { font-size: 10.5pt; font-weight: 700; color: #333; letter-spacing: 0.03em; text-transform: uppercase; }
+    .letterhead-sub { font-size: 9.5pt; color: var(--eng-green); font-weight: 600; margin-top: 2px; }
+    .letterhead-bar { height: 6px; background: linear-gradient(90deg, #77933c 0%, #9bbb59 100%); border-radius: 2px; margin-top: 6px; margin-bottom: 18px; position: relative; }
+    .letterhead-logo { width: 64px; height: 64px; object-fit: contain; border-radius: 50%; background: #fff; padding: 2px; margin-left: 12px; flex-shrink: 0; }
     .doc-body { white-space: pre-wrap; text-align: justify; }
-    .doc-footer { margin-top: 40px; border-top: 1px solid #ccc; padding-top: 10px; text-align: center; font-size: 10pt; color: #444; }
-    .signatures { margin-top: 60px; display: flex; justify-content: space-between; text-align: center; page-break-inside: avoid; }
-    .sig-box { width: 45%; border-top: 1px solid #000; padding-top: 6px; font-size: 11pt; }
+    .doc-footer { margin-top: 32px; border-top: 2px solid #9bbb59; padding-top: 8px; text-align: center; font-size: 8.5pt; color: #6b7280; line-height: 1.4; white-space: pre-line; }
+    .signatures { margin-top: 50px; display: flex; justify-content: space-between; text-align: center; page-break-inside: avoid; }
+    .sig-box { width: 45%; border-top: 1px solid #000; padding-top: 6px; font-size: 10pt; }
 
-    /* Modais */
     .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; z-index: 100; padding: 16px; }
     .modal-box { background: white; width: 100%; max-width: 460px; border-radius: 12px; padding: 24px; }
     .modal-buttons { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 
-    /* Tags de Variáveis */
     .var-box { background: #f8fafc; border: 1px solid var(--border); padding: 10px; border-radius: 8px; margin-bottom: 12px; }
     .var-tag { display: inline-block; background: #eff6ff; color: var(--accent); border: 1px solid #bfdbfe; padding: 3px 8px; border-radius: 5px; font-size: 11px; margin: 2px; cursor: pointer; font-family: monospace; font-weight: 600; }
     .var-tag:hover { background: #dbeafe; }
 
     @media print {
+      @page { size: A4; margin: 14mm 16mm 14mm 16mm; }
       body { background: white; }
       header, .no-print { display: none !important; }
       .container { margin: 0; padding: 0; max-width: 100%; }
-      .a4-preview { box-shadow: none; margin: 0; width: 100%; padding: 10mm; }
+      .a4-preview { box-shadow: none; margin: 0; width: 100%; min-height: auto; padding: 0; }
     }
   </style>
 </head>
@@ -195,7 +202,7 @@
   <div id="view-pasta" class="view">
     <div class="section-title">
       <span id="tituloPastaAberta">Pasta</span>
-      <div style="display:flex; gap:8px;">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn btn-cancel" onclick="mudarTela('home')">← Voltar</button>
         <button class="btn btn-primary" onclick="novoModelo()">+ Novo Modelo nesta Pasta</button>
       </div>
@@ -203,28 +210,49 @@
     <div id="listaModelosPasta" class="folders-grid"></div>
 
     <div id="editorModeloBox" class="panel" style="display:none; margin-top:20px;">
-      <h3 style="margin-top:0;">Editor de Modelo de Contrato (Sem limite de cláusulas)</h3>
-      <p style="font-size:12px; color:#b45309; background:#fef3c7; padding:10px; border-radius:6px;">
-        💡 <strong>Dica:</strong> Você pode colar contratos inteiros com 10, 15 ou quantas cláusulas precisar. Clique nas etiquetas abaixo para inserir campos automáticos no texto:
-      </p>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <h3 style="margin:0;">Editor de Modelo de Contrato</h3>
+        <button type="button" class="btn btn-primary btn-sm" onclick="carregarModeloReurbNoEditor()">📥 Carregar Modelo Oficial REURB Jaboti/PR</button>
+      </div>
       <div class="var-box">
-        <div style="font-size:11px; color:var(--muted); margin-bottom:6px; font-weight:600;">DADOS PRINCIPAIS:</div>
+        <div style="font-size:11px; color:var(--muted); margin-bottom:6px; font-weight:600;">DADOS DO CLIENTE & IMÓVEL:</div>
         <span class="var-tag" onclick="inserirVar('{{CLIENTE_NOME}}')">{{CLIENTE_NOME}}</span>
+        <span class="var-tag" onclick="inserirVar('{{CLIENTE_CPF}}')">{{CLIENTE_CPF}}</span>
+        <span class="var-tag" onclick="inserirVar('{{CLIENTE_RG}}')">{{CLIENTE_RG}}</span>
+        <span class="var-tag" onclick="inserirVar('{{CLIENTE_NASCIMENTO}}')">{{CLIENTE_NASCIMENTO}}</span>
         <span class="var-tag" onclick="inserirVar('{{CLIENTE_ESTADO_CIVIL}}')">{{CLIENTE_ESTADO_CIVIL}}</span>
         <span class="var-tag" onclick="inserirVar('{{CLIENTE_PROFISSAO}}')">{{CLIENTE_PROFISSAO}}</span>
-        <span class="var-tag" onclick="inserirVar('{{CLIENTE_CPF}}')">{{CLIENTE_CPF}}</span>
         <span class="var-tag" onclick="inserirVar('{{CLIENTE_ENDERECO}}')">{{CLIENTE_ENDERECO}}</span>
         <span class="var-tag" onclick="inserirVar('{{CLIENTE_TELEFONE}}')">{{CLIENTE_TELEFONE}}</span>
         <span class="var-tag" onclick="inserirVar('{{CLIENTE_EMAIL}}')">{{CLIENTE_EMAIL}}</span>
         <span class="var-tag" onclick="inserirVar('{{CLIENTE_CONJUGE}}')">{{CLIENTE_CONJUGE}}</span>
+        <span class="var-tag" onclick="inserirVar('{{IMOVEL_LOTE}}')">{{IMOVEL_LOTE}}</span>
+        <span class="var-tag" onclick="inserirVar('{{IMOVEL_AREA}}')">{{IMOVEL_AREA}}</span>
         <span class="var-tag" onclick="inserirVar('{{CLIENTE_EXTRAS}}')">{{CLIENTE_EXTRAS}}</span>
+        <div style="font-size:11px; color:var(--muted); margin:8px 0 6px 0; font-weight:600;">PAGAMENTO, DATA & PROFISSIONAL:</div>
+        <span class="var-tag" onclick="inserirVar('{{CHK_OP1}}')">{{CHK_OP1}}</span>
+        <span class="var-tag" onclick="inserirVar('{{CHK_OP2}}')">{{CHK_OP2}}</span>
+        <span class="var-tag" onclick="inserirVar('{{CHK_OP3}}')">{{CHK_OP3}}</span>
+        <span class="var-tag" onclick="inserirVar('{{CHK_OP4}}')">{{CHK_OP4}}</span>
+        <span class="var-tag" onclick="inserirVar('{{CHK_F1}}')">{{CHK_F1}}</span>
+        <span class="var-tag" onclick="inserirVar('{{CHK_F2}}')">{{CHK_F2}}</span>
+        <span class="var-tag" onclick="inserirVar('{{CHK_F3}}')">{{CHK_F3}}</span>
+        <span class="var-tag" onclick="inserirVar('{{CHK_ESP}}')">{{CHK_ESP}}</span>
+        <span class="var-tag" onclick="inserirVar('{{PAG_PARCELAS_OP2}}')">{{PAG_PARCELAS_OP2}}</span>
+        <span class="var-tag" onclick="inserirVar('{{PAG_VALOR_PARCELA_OP2}}')">{{PAG_VALOR_PARCELA_OP2}}</span>
+        <span class="var-tag" onclick="inserirVar('{{PAG_PARCELAS_OP3}}')">{{PAG_PARCELAS_OP3}}</span>
+        <span class="var-tag" onclick="inserirVar('{{PAG_DIA_OP4}}')">{{PAG_DIA_OP4}}</span>
+        <span class="var-tag" onclick="inserirVar('{{ESP_AREA}}')">{{ESP_AREA}}</span>
+        <span class="var-tag" onclick="inserirVar('{{ESP_VALOR}}')">{{ESP_VALOR}}</span>
+        <span class="var-tag" onclick="inserirVar('{{ESP_EXTENSO}}')">{{ESP_EXTENSO}}</span>
+        <span class="var-tag" onclick="inserirVar('{{ESP_FORMA}}')">{{ESP_FORMA}}</span>
         <span class="var-tag" onclick="inserirVar('{{LOCAL_DATA}}')">{{LOCAL_DATA}}</span>
         <span class="var-tag" onclick="inserirVar('{{MEUS_DADOS}}')">{{MEUS_DADOS}}</span>
       </div>
       <div class="form-grid">
         <div>
           <label>Nome do Modelo</label>
-          <input type="text" id="editModeloNome" placeholder="Ex: Contrato Completo REURB (10 Cláusulas)">
+          <input type="text" id="editModeloNome" placeholder="Ex: Contrato REURB-E (Bairro Balsa - Jaboti/PR)">
         </div>
       </div>
       <label>Texto Completo do Contrato</label>
@@ -235,13 +263,12 @@
       </div>
     </div>
   </div>
-
   <!-- TELA 3: GERADOR DE CONTRATO -->
   <div id="view-gerador" class="view">
     <div class="panel no-print">
       <div class="section-title" style="margin-bottom:12px;">
         <span>Preencher Contrato</span>
-        <div style="display:flex; gap:8px;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-primary" onclick="salvarClienteRapido()">💾 Salvar Cliente na Base</button>
           <button class="btn btn-success" onclick="window.print()">🖨️ Gerar PDF / Imprimir</button>
         </div>
@@ -262,21 +289,67 @@
         </div>
       </div>
 
-      <div class="form-grid">
-        <div><label>Nome Completo do Cliente</label><input type="text" id="cNome" oninput="atualizarPreview()"></div>
-        <div><label>Estado Civil</label><input type="text" id="cCivil" oninput="atualizarPreview()"></div>
-        <div><label>Cônjuge / Casado(a) com (Opcional)</label><input type="text" id="cConjuge" placeholder="Nome e CPF do cônjuge" oninput="atualizarPreview()"></div>
-        <div><label>Profissão</label><input type="text" id="cProf" oninput="atualizarPreview()"></div>
-        <div><label>CPF / CNPJ</label><input type="text" id="cCpf" oninput="atualizarPreview()"></div>
-        <div><label>E-mail</label><input type="email" id="cEmail" oninput="atualizarPreview()"></div>
-        <div><label>Telefone para Contato</label><input type="text" id="cTel" oninput="atualizarPreview()"></div>
-        <div><label>Endereço Residencial</label><input type="text" id="cEnd" oninput="atualizarPreview()"></div>
-        <div><label>Local e Data da Assinatura</label><input type="text" id="cLocalData" oninput="atualizarPreview()"></div>
+      <div class="sub-box">
+        <div class="sub-box-title">Dados Pessoais do Contratante & Imóvel</div>
+        <div class="form-grid" style="margin-bottom:0;">
+          <div><label>Nome Completo do Cliente</label><input type="text" id="cNome" oninput="atualizarPreview()"></div>
+          <div><label>CPF / CNPJ</label><input type="text" id="cCpf" oninput="atualizarPreview()"></div>
+          <div><label>RG</label><input type="text" id="cRg" oninput="atualizarPreview()"></div>
+          <div><label>Data de Nascimento</label><input type="text" id="cNasc" placeholder="Ex: 15/08/1975" oninput="atualizarPreview()"></div>
+          <div><label>Estado Civil</label><input type="text" id="cCivil" oninput="atualizarPreview()"></div>
+          <div><label>Profissão</label><input type="text" id="cProf" oninput="atualizarPreview()"></div>
+          <div><label>Chácara / Lote nº</label><input type="text" id="cLote" placeholder="Ex: 05" oninput="atualizarPreview()"></div>
+          <div><label>Área Aproximada (m²)</label><input type="text" id="cArea" placeholder="Ex: 5.000" oninput="atualizarPreview()"></div>
+          <div><label>Telefone / WhatsApp</label><input type="text" id="cTel" oninput="atualizarPreview()"></div>
+          <div><label>E-mail</label><input type="email" id="cEmail" oninput="atualizarPreview()"></div>
+          <div><label>Endereço Residencial</label><input type="text" id="cEnd" oninput="atualizarPreview()"></div>
+          <div><label>Cônjuge (Opcional)</label><input type="text" id="cConjuge" placeholder="Nome e CPF do cônjuge" oninput="atualizarPreview()"></div>
+          <div><label>Local e Data da Assinatura</label><input type="text" id="cLocalData" oninput="atualizarPreview()"></div>
+        </div>
+      </div>
+
+      <div class="sub-box">
+        <div class="sub-box-title">Opção de Pagamento (Marca automaticamente no Contrato REURB)</div>
+        <div class="form-grid" style="margin-bottom:0;">
+          <div>
+            <label>Modalidade Escolhida</label>
+            <select id="cPagOpcao" onchange="atualizarDetalhesPagamento()">
+              <option value="">-- Deixar todas em branco [  ] --</option>
+              <option value="OP1">A) Opção 1 – À Vista até 5.000 m² (R$ 3.000,00)</option>
+              <option value="OP2">A) Opção 2 – Cartão até 10x sem acréscimo (R$ 3.500,00)</option>
+              <option value="OP3">A) Opção 3 – Cartão acima de 10x (R$ 3.500,00 + juros)</option>
+              <option value="OP4">A) Opção 4 – Parcelamento via Comissão (10x R$ 390,00)</option>
+              <option value="F1">B) Faixa 1 – À Vista até 2.500 m² (R$ 2.500,00)</option>
+              <option value="F2">B) Faixa 2 – À Vista até 2.000 m² (R$ 2.000,00)</option>
+              <option value="F3">B) Faixa 3 – À Vista até 1.500 m² (R$ 1.500,00)</option>
+              <option value="ESP">C) Área Superior a 5.000 m² (Orçamento Específico)</option>
+            </select>
+          </div>
+          <div id="boxParcelas" style="display:none;">
+            <label id="lblParcelas">Nº de Parcelas</label>
+            <input type="text" id="cParcelas" placeholder="Ex: 10" oninput="atualizarPreview()">
+          </div>
+          <div id="boxValorParcela" style="display:none;">
+            <label>Valor da Parcela (R$)</label>
+            <input type="text" id="cValorParcela" placeholder="Ex: 350,00" oninput="atualizarPreview()">
+          </div>
+          <div id="boxDiaComissao" style="display:none;">
+            <label>Dia do Vencimento Mensal</label>
+            <input type="text" id="cDiaComissao" placeholder="Ex: 10" oninput="atualizarPreview()">
+          </div>
+        </div>
+
+        <div id="boxAreaEspecifica" class="form-grid" style="display:none; margin-top:12px; margin-bottom:0;">
+          <div><label>Metragem Específica (m²)</label><input type="text" id="cEspArea" placeholder="Ex: 9.900" oninput="atualizarPreview()"></div>
+          <div><label>Valor Total Ajustado (R$)</label><input type="text" id="cEspValor" placeholder="Ex: 5.500,00" oninput="atualizarPreview()"></div>
+          <div><label>Valor por Extenso</label><input type="text" id="cEspExtenso" placeholder="Ex: cinco mil e quinhentos reais" oninput="atualizarPreview()"></div>
+          <div><label>Forma de Pagamento Acordada</label><input type="text" id="cEspForma" placeholder="Ex: à vista via PIX no ato da assinatura" oninput="atualizarPreview()"></div>
+        </div>
       </div>
 
       <div style="margin-top:10px; border-top:1px solid var(--border); padding-top:12px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <label style="margin:0;">Informações Complementares deste Contrato (Ex: Matrícula, Valor, Área, Prazo)</label>
+          <label style="margin:0;">Informações Complementares Extras (Opcional)</label>
           <button type="button" class="btn btn-cancel btn-sm" onclick="adicionarCampoExtra('geradorExtras')">+ Adicionar Campo Extra</button>
         </div>
         <div id="geradorExtras"></div>
@@ -284,19 +357,22 @@
     </div>
 
     <div class="a4-preview">
-      <div class="doc-header">
-        <img id="prevLogo" src="" alt="" style="display:none;">
-        <div id="prevCabecalho" style="font-weight:bold; font-size:13pt;"></div>
+      <div class="letterhead-top">
+        <div class="letterhead-text">
+          <div class="letterhead-name" id="prevCabecalhoNome">CLAUDINEI APARECIDO DO NASCIMENTO</div>
+          <div class="letterhead-sub" id="prevCabecalhoSub">Engenheiro Civil – CREA SP-5062270854/D</div>
+        </div>
+        <img id="prevLogo" class="letterhead-logo" src="icon.png" alt="Logo" onerror="this.style.display='none'">
       </div>
+      <div class="letterhead-bar"></div>
       <div class="doc-body" id="prevCorpo"></div>
-      <div class="signatures">
+      <div class="signatures" id="blocoAssinaturasPadrao">
         <div class="sig-box" id="sigContratado">CONTRATADO</div>
         <div class="sig-box" id="sigContratante">CONTRATANTE</div>
       </div>
       <div class="doc-footer" id="prevRodape"></div>
     </div>
   </div>
-
   <!-- TELA 4: CADASTRO DE CLIENTES -->
   <div id="view-clientes" class="view">
     <div class="panel">
@@ -306,18 +382,22 @@
       </div>
       <div class="form-grid">
         <div><label>Nome Completo *</label><input type="text" id="ncNome"></div>
-        <div><label>Estado Civil</label><input type="text" id="ncCivil" placeholder="Ex: Casado(a)"></div>
-        <div><label>Casado(a) com / Cônjuge</label><input type="text" id="ncConjuge" placeholder="Nome e CPF do cônjuge (se houver)"></div>
-        <div><label>Profissão</label><input type="text" id="ncProf"></div>
         <div><label>CPF / CNPJ</label><input type="text" id="ncCpf"></div>
+        <div><label>RG</label><input type="text" id="ncRg"></div>
+        <div><label>Data de Nascimento</label><input type="text" id="ncNasc" placeholder="Ex: 15/08/1975"></div>
+        <div><label>Estado Civil</label><input type="text" id="ncCivil" placeholder="Ex: Casado(a)"></div>
+        <div><label>Profissão</label><input type="text" id="ncProf"></div>
+        <div><label>Chácara / Lote nº</label><input type="text" id="ncLote" placeholder="Ex: 05"></div>
+        <div><label>Área Aproximada (m²)</label><input type="text" id="ncArea" placeholder="Ex: 5.000"></div>
+        <div><label>Telefone / WhatsApp</label><input type="text" id="ncTel"></div>
         <div><label>E-mail</label><input type="email" id="ncEmail" placeholder="cliente@email.com"></div>
-        <div><label>Telefone</label><input type="text" id="ncTel"></div>
         <div><label>Endereço Residencial</label><input type="text" id="ncEnd"></div>
+        <div><label>Casado(a) com / Cônjuge</label><input type="text" id="ncConjuge" placeholder="Nome e CPF do cônjuge (se houver)"></div>
       </div>
 
       <div style="margin-bottom:16px; background:#f8fafc; padding:12px; border-radius:8px; border:1px solid var(--border);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <label style="margin:0;">Campos Personalizados do Cliente (Opcional — Ex: Matrícula, Lote, Quadra, RG)</label>
+          <label style="margin:0;">Campos Personalizados do Cliente (Opcional)</label>
           <button type="button" class="btn btn-primary btn-sm" onclick="adicionarCampoExtra('clienteExtras')">+ Acrescentar Informação</button>
         </div>
         <div id="clienteExtras"></div>
@@ -329,12 +409,12 @@
     <div class="panel">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
         <h3 style="margin:0;">Lista de Clientes Salvos</h3>
-        <input type="text" id="buscaCliente" placeholder="🔍 Buscar por nome ou CPF..." style="max-width:260px;" oninput="renderizarClientes()">
+        <input type="text" id="buscaCliente" placeholder="🔍 Buscar por nome, lote ou CPF..." style="max-width:260px;" oninput="renderizarClientes()">
       </div>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Nome</th><th>CPF</th><th>E-mail / Tel</th><th>Infos Extras</th><th>Ações</th></tr>
+            <tr><th>Nome</th><th>Lote / Área</th><th>CPF / RG</th><th>Contato</th><th>Ações</th></tr>
           </thead>
           <tbody id="tabelaClientes"></tbody>
         </table>
@@ -347,9 +427,9 @@
     <div class="panel">
       <h3 style="margin-top:0;">Meus Dados Profissionais (Contratado)</h3>
       <div class="form-grid">
-        <div><label>Seu Nome Completo / Razão Social</label><input type="text" id="pNome"></div>
-        <div><label>CPF / CNPJ e Registro (CREA/CFT)</label><input type="text" id="pDoc"></div>
-        <div><label>Qualificação Completa (usado em {{MEUS_DADOS}})</label><input type="text" id="pQualificacao" placeholder="Ex: brasileiro, casado, engenheiro agrimensor, CREA..."></div>
+        <div><label>Seu Nome Completo (Cabeçalho)</label><input type="text" id="pNome"></div>
+        <div><label>Subtítulo / Registro (Cabeçalho em Verde)</label><input type="text" id="pDoc"></div>
+        <div><label>Qualificação Completa (usado em {{MEUS_DADOS}})</label><input type="text" id="pQualificacao"></div>
       </div>
 
       <h3>Logo, Cabeçalho e Rodapé</h3>
@@ -363,9 +443,9 @@
           <input type="file" accept="image/*" onchange="uploadLogo(event)">
         </div>
       </div>
-      <div class="form-grid">
-        <div><label>Texto do Cabeçalho</label><input type="text" id="pCabecalho" placeholder="Ex: TOPOGRAFIA & GEORREFERENCIAMENTO"></div>
-        <div><label>Texto do Rodapé</label><input type="text" id="pRodape" placeholder="Ex: Rua Exemplo, 123 - Tel: (43) 99999-9999"></div>
+      <div style="margin-bottom:16px;">
+        <label>Texto Institucional do Rodapé (Use Enter para 2 linhas)</label>
+        <textarea id="pRodape" style="min-height:80px;"></textarea>
       </div>
 
       <button class="btn btn-success" onclick="salvarPerfil()">💾 Salvar Configurações</button>
@@ -410,7 +490,6 @@
 </div>
 
 <script>
-  // PWA SERVICE WORKER & INSTALAÇÃO
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -434,67 +513,126 @@
     }
   });
 
-  // BANCO DE DADOS LOCAL
-  const modeloPadrao10Clausulas = `CONTRATO DE PRESTAÇÃO DE SERVIÇOS TÉCNICOS
-
-CONTRATANTE: {{CLIENTE_NOME}}, {{CLIENTE_ESTADO_CIVIL}}, {{CLIENTE_PROFISSAO}}, portador(a) do CPF nº {{CLIENTE_CPF}}, e-mail {{CLIENTE_EMAIL}}, telefone {{CLIENTE_TELEFONE}}, residente e domiciliado(a) na {{CLIENTE_ENDERECO}}. {{CLIENTE_CONJUGE}} {{CLIENTE_EXTRAS}}
-
-CONTRATADO: {{MEUS_DADOS}}.
-
-As partes acima identificadas têm, entre si, justo e acertado o presente Contrato de Prestação de Serviços Técnicos, que se regerá pelas cláusulas seguintes:
-
-CLÁUSULA 1ª - DO OBJETO
-O presente contrato tem por objeto a prestação de serviços técnicos especializados de levantamento topográfico, georreferenciamento e elaboração de peças técnicas para fins de Regularização Fundiária Urbana (REURB).
-
-CLÁUSULA 2ª - DAS OBRIGAÇÕES DO CONTRATADO
-O CONTRATADO obriga-se a executar os serviços com rigor técnico, observando as normas da ABNT e a legislação vigente, entregando plantas, memoriais descritivos e a respectiva Anotação/Termo de Responsabilidade Técnica (ART/TRT).
-
-CLÁUSULA 3ª - DAS OBRIGAÇÕES DO CONTRATANTE
-Caberá ao CONTRATANTE fornecer toda a documentação do imóvel disponível, garantir o livre acesso da equipe técnica à área objeto do levantamento e efetuar os pagamentos nas datas acordadas.
-
-CLÁUSULA 4ª - DO PRAZO DE EXECUÇÃO
-Os serviços serão executados e entregues no prazo estipulado entre as partes, contado a partir da assinatura deste instrumento e da disponibilização do acesso ao imóvel.
-
-CLÁUSULA 5ª - DO VALOR E FORMA DE PAGAMENTO
-Pelos serviços prestados, o CONTRATANTE pagará ao CONTRATADO o valor e condições estabelecidos na proposta comercial vinculada a este contrato.
-
-CLÁUSULA 6ª - DAS TAXAS E EMOLUMENTOS
-Não estão incluídas no valor dos honorários técnicos quaisquer taxas municipais, estaduais, federais, custas cartorárias ou emolumentos de registro.
-
-CLÁUSULA 7ª - DAS ALTERAÇÕES DE PROJETO
-Eventuais modificações solicitadas pelo CONTRATANTE após a conclusão do levantamento de campo poderão gerar aditivo de prazo e de honorários técnicos.
-
-CLÁUSULA 8ª - DA RESCISÃO
-O presente contrato poderá ser rescindido por qualquer das partes mediante aviso prévio por escrito, ficando assegurado ao CONTRATADO o recebimento proporcional pelos serviços já executados até a data da rescisão.
-
-CLÁUSULA 9ª - DA CONFIDENCIALIDADE E LGPD
-As partes comprometem-se a manter sigilo sobre documentos e dados pessoais compartilhados, utilizando-os exclusivamente para a execução do objeto deste contrato, nos termos da Lei Geral de Proteção de Dados (Lei nº 13.709/2018).
-
-CLÁUSULA 10ª - DO FORO
-Para dirimir quaisquer controvérsias oriundas deste contrato, as partes elegem o foro da Comarca de Santo Antônio da Platina - PR, renunciando a qualquer outro, por mais privilegiado que seja.
-
-E, por estarem assim justos e contratados, firmam o presente instrumento em 02 (duas) vias de igual teor e forma.
-
-{{LOCAL_DATA}}.`;
+  const modeloReurbJaboti = [
+    "CONTRATO DE PRESTAÇÃO DE SERVIÇOS TÉCNICOS DE ENGENHARIA E TOPOGRAFIA (REURB-E)",
+    "",
+    "CONTRATANTE (PROPRIETÁRIO / POSSUIDOR):",
+    "• Nome Completo: {{CLIENTE_NOME}}",
+    "• CPF: {{CLIENTE_CPF}}   |   RG: {{CLIENTE_RG}}",
+    "• Data de Nascimento: {{CLIENTE_NASCIMENTO}}",
+    "• Estado Civil: {{CLIENTE_ESTADO_CIVIL}}   |   Profissão: {{CLIENTE_PROFISSAO}}",
+    "• Endereço de Residência: {{CLIENTE_ENDERECO}}",
+    "• Identificação do Imóvel Objeto: Chácara/Lote nº {{IMOVEL_LOTE}} – Localidade Bairro Balsa (Chácaras de Lazer – Quadra Única) – Município de Jaboti/PR – Comarca de Tomazina/PR.",
+    "• Área Aproximada do Lote/Chácara: {{IMOVEL_AREA}} m².",
+    "• Telefone/WhatsApp: {{CLIENTE_TELEFONE}}",
+    "• E-mail: {{CLIENTE_EMAIL}}{{CLIENTE_CONJUGE}}{{CLIENTE_EXTRAS}}",
+    "",
+    "CONTRATADO (RESPONSÁVEL TÉCNICO):",
+    "• Nome: Eng. Civil Claudinei Aparecido do Nascimento",
+    "• Registro Profissional: CREA/SP nº 5062270854/D (com visto/registro ativo no CREA/PR) – Credenciado INCRA nº WFSP",
+    "• CPF: 938.621.309-59",
+    "• Endereço Profissional: Rua Prefeito Odilon Claro de Oliveira, 162 - Jardim Santa Crescência - Santo Antônio da Platina/PR.",
+    "",
+    "As partes acima qualificadas celebram o presente Contrato de Prestação de Serviços Técnicos, em conformidade com o deliberado na Ata da Reunião de 28/11/2026 e com a Proposta Comercial apresentada, que se regerá pelas cláusulas e condições seguintes:",
+    "",
+    "CLÁUSULA PRIMEIRA – DO OBJETO E ESCOPO TÉCNICO",
+    "1.1. O presente contrato tem por objeto a prestação de serviços técnicos especializados de engenharia, topografia e georreferenciamento visando a instrução técnica do processo administrativo de Regularização Fundiária Urbana (REURB) da Chácara/Lote nº {{IMOVEL_LOTE}}, inserida na Quadra Única localizada no Bairro Balsa, Município de Jaboti/PR, em estrita conformidade com a Lei Federal nº 13.465/2017 e o Decreto Municipal nº 61/2026 de Jaboti/PR (Art. 3º, Art. 5º incisos I a IV e Art. 6º).",
+    "1.2. Os serviços técnicos compreendem exclusivamente:",
+    "a) Levantamento planialtimétrico e cadastral georreferenciado da quadra única e do lote objeto (RTK GNSS + aerofotogrametria com drone);",
+    "b) Planta urbanística e de situação da quadra única;",
+    "c) Memorial descritivo georreferenciado individual do lote e das construções/benfeitorias existentes do CONTRATANTE;",
+    "d) Relatório Técnico de Infraestrutura Urbana da quadra;",
+    "e) Emissão da respectiva Anotação de Responsabilidade Técnica (ART – CREA).",
+    "1.3. Fica expressamente esclarecido que o CONTRATADO não atua na esfera jurídica ou administrativa documental, não gerencia grupos de mensagens e não responde pela organização interna dos moradores.",
+    "",
+    "CLÁUSULA SEGUNDA – DA VIABILIZAÇÃO POR ADESÃO COLETIVA (QUÓRUM MÍNIMO)",
+    "2.1. O CONTRATANTE declara ciência de que o presente contrato integra um projeto coletivo de levantamento da Quadra Única (composta por 28 chácaras), cujas condições promocionais são válidas para contratação formalizada até o dia 04/01/2027, dependendo a viabilidade técnica e financeira do início dos trabalhos da adesão mínima de 18 (dezoito) unidades pagantes.",
+    "2.2. Os lotes pertencentes a moradores que não aderirem ou não quitarem os valores contratados até a data limite serão demarcados na planta urbanística apenas como \"lotes ocupados pendentes de titulação\", não recebendo memorial descritivo individual e não sendo incluídos na listagem de beneficiários da Certidão de Regularização Fundiária (CRF), sem que isso prejudique ou atrase a entrega técnica do CONTRATANTE adimplente.",
+    "",
+    "CLÁUSULA TERCEIRA – DO VALOR E DA FORMA DE PAGAMENTO",
+    "3.1. Conforme registrado na Ata da Reunião de 28/11/2026, o valor individual de tabela para os serviços técnicos de engenharia (módulo padrão até 5.000 m²) é de R$ 6.000,00 (seis mil reais). Em razão da adesão coletiva formalizada dentro do prazo promocional (até 04/01/2027), o CONTRATANTE pagará ao CONTRATADO o valor correspondente à faixa de metragem e opção assinalada abaixo:",
+    "",
+    "A) MÓDULO PADRÃO – CHÁCARAS COM ÁREA DE ATÉ 5.000 m²:",
+    "{{CHK_OP1}} OPÇÃO 1 – À VISTA (PIX, Dinheiro ou Transferência Bancária): Valor líquido final de R$ 3.000,00 (três mil reais — já aplicado o desconto adicional de R$ 500,00 sobre o valor promocional coletivo de R$ 3.500,00), quitado integralmente no ato da assinatura deste contrato.",
+    "{{CHK_OP2}} OPÇÃO 2 – CARTÃO DE CRÉDITO (até 10x sem acréscimo): Valor promocional coletivo de R$ 3.500,00 (três mil e quinhentos reais), passado integralmente na máquina de cartão (ou link de pagamento) no ato da assinatura, parcelado em {{PAG_PARCELAS_OP2}} vezes de R$ {{PAG_VALOR_PARCELA_OP2}}.",
+    "{{CHK_OP3}} OPÇÃO 3 – CARTÃO DE CRÉDITO (acima de 10x): Sobre o valor promocional coletivo de R$ 3.500,00 (três mil e quinhentos reais), parcelado em {{PAG_PARCELAS_OP3}} vezes na máquina de cartão no ato da assinatura, incidindo diretamente os juros e encargos da operadora do cartão conforme simulação no ato da transação.",
+    "{{CHK_OP4}} OPÇÃO 4 – PARCELAMENTO EXCEPCIONAL VIA COMISSÃO DE MORADORES (exclusivo para quem comprovadamente não possui limite em cartão de crédito): Valor total de R$ 3.900,00 (três mil e novecentos reais), dividido em 10 (dez) parcelas mensais, fixas e ininterruptas de R$ 390,00 (trezentos e novecentos reais), sendo a 1ª parcela paga obrigatoriamente no ato da assinatura e as demais todo dia {{PAG_DIA_OP4}} dos meses subsequentes.",
+    "",
+    "B) TABELA PROPORCIONAL PARA TERRENOS MENORES (PAGAMENTO À VISTA NA ADESÃO COLETIVA):",
+    "{{CHK_F1}} FAIXA 1 – Área até 2.500 m²: Valor líquido final à vista de R$ 2.500,00 (dois mil e quinhentos reais), quitado no ato da assinatura.",
+    "{{CHK_F2}} FAIXA 2 – Área até 2.000 m²: Valor líquido final à vista de R$ 2.000,00 (dois mil reais), quitado no ato da assinatura.",
+    "{{CHK_F3}} FAIXA 3 – Área até 1.500 m² (ou inferior): Valor líquido final à vista de R$ 1.500,00 (mil e quinhentos reais), quitado no ato da assinatura (valor mínimo fixado em razão do custo operacional básico para elaboração dos projetos e memoriais individuais).",
+    "",
+    "C) ÁREAS SUPERIORES A 5.000 m² (ORÇAMENTO ESPECÍFICO):",
+    "{{CHK_ESP}} ÁREA ESPECÍFICA ({{ESP_AREA}} m²): Valor total ajustado de R$ {{ESP_VALOR}} ({{ESP_EXTENSO}}), na forma de pagamento: {{ESP_FORMA}}.",
+    "",
+    "3.2. Regras da Modalidade via Comissão (Opção 4): Na hipótese de escolha da Opção 4, o CONTRATADO não realizará cobranças individuais. Caberá à Comissão de Moradores arrecadar as parcelas mensais mediante recibo interno e repassar o montante integral ao CONTRATADO na data acordada. Em caso de atraso no repasse de qualquer parcela referente ao lote do CONTRATANTE, incidirá multa moratória de 2% (dois por cento) sobre o valor em atraso, juros de mora de 1% (um por cento) ao mês pro rata die e correção monetária pelo IPCA, ficando o CONTRATADO autorizado a suspender a entrega do memorial descritivo individual do lote inadimplente até a regularização financeira.",
+    "3.3. Pagamento Ininterrupto e Mobilização: O pagamento inicial (à vista, aprovação no cartão de crédito ou 1ª parcela via Comissão) é condição indispensável para o início dos trabalhos de campo e cobertura dos custos de mobilização, deslocamento, estadia e insumos da equipe técnica. As parcelas são mensais e ininterruptas, vinculadas exclusivamente à execução dos serviços de engenharia, não podendo ser suspensas, retidas ou condicionadas aos prazos de análise da Prefeitura Municipal de Jaboti/PR ou do Cartório de Registro de Imóveis.",
+    "",
+    "CLÁUSULA QUARTA – DAS DESPESAS EXCLUÍDAS DO ESCOPO",
+    "4.1. Os honorários previstos neste contrato remuneram exclusivamente os serviços técnicos de engenharia e topografia descritos na Cláusula Primeira. Correrão por conta exclusiva do CONTRATANTE (ou do rateio interno dos moradores) todas as demais despesas, incluindo:",
+    "a) Honorários advocatícios e assessoria jurídica, contratados e pagos diretamente ao Advogado constituído pelos moradores (Dr. Oziel Brito Silva – OAB/PR nº 85.971);",
+    "b) Taxas, emolumentos e custas junto ao Cartório de Registro de Imóveis da Comarca de Tomazina/PR;",
+    "c) Taxas administrativas da Prefeitura Municipal de Jaboti/PR ou órgãos ambientais/estaduais;",
+    "d) Impostos e tributos incidentes sobre o imóvel (ITBI, IPTU, ITR, etc.);",
+    "e) Procurações, escrituras, reconhecimento de firmas, autenticações, cópias extras e notificações extrajudiciais de confrontantes;",
+    "f) Custas e medidas jurídicas decorrentes de intercorrências particulares do CONTRATANTE ou de terceiros (tais como divórcio, inventário, espólio, divergências de divisas ou litígios entre vizinhos);",
+    "g) Eventuais estudos ambientais específicos (ex.: Estudo Técnico Ambiental – ETA, licenciamento junto ao IAT/PR) ou projetos complementares de engenharia civil/infraestrutura exigidos por órgãos públicos.",
+    "",
+    "CLÁUSULA QUINTA – DO PRAZO, CONDIÇÕES DE EXECUÇÃO E AUTORIZAÇÃO DE ACESSO",
+    "5.1. Os trabalhos técnicos serão iniciados após a assinatura dos contratos do quórum mínimo (18 unidades) e a efetivação dos pagamentos iniciais.",
+    "5.2. Por depender de condições climáticas favoráveis (ausência de chuvas e ventos fortes para voo de drone e rastreio RTK GNSS), da liberação de acesso às propriedades, da entrega do cadastro completo de ocupantes e confrontantes pelo Advogado constituído e de alinhamentos técnicos com a Prefeitura de Jaboti/PR, a execução seguirá cronograma contínuo por etapas informado ao representante/Comissão de Moradores, sem fixação de prazo rígido em dias corridos.",
+    "5.3. O CONTRATANTE declara plena ciência de que a conclusão final do processo administrativo e a expedição das matrículas individuais dependem exclusivamente da agilidade dos moradores na entrega documental, dos trâmites internos da Prefeitura Municipal de Jaboti/PR e do Cartório de Registro de Imóveis de Tomazina/PR, não podendo eventual morosidade externa ser imputada ao CONTRATADO.",
+    "5.4. Autorização de Acesso e Sobrevoo: O CONTRATANTE autoriza expressamente a entrada do CONTRATADO e de sua equipe técnica em sua propriedade, bem como o sobrevoo com drone sobre toda a área e edificações, para fins exclusivos de medição topográfica dos limites do lote e levantamento das dimensões externas das construções e benfeitorias existentes.",
+    "5.5. Condição de Entrega Técnica: A entrega final das peças técnicas individuais assinadas (memorial descritivo e ART) fica expressamente condicionada à plena quitação dos valores previstos na Cláusula Terceira (ou confirmação integral da transação via cartão de crédito).",
+    "",
+    "CLÁUSULA SEXTA – DA RESCISÃO E DO FORO",
+    "6.1. Em caso de desistência imotivada por parte do CONTRATANTE após o início dos trabalhos de campo/mobilização, não haverá devolução dos valores já pagos, os quais servirão para amortizar os custos operacionais, deslocamentos e horas técnicas já despendidas.",
+    "6.2. As partes elegem o Foro da Comarca de Tomazina/PR (jurisdição do Município de Jaboti/PR) para dirimir quaisquer dúvidas oriundas deste contrato, renunciando a qualquer outro.",
+    "",
+    "E, por estarem justos e contratados, assinam o presente instrumento em 02 (duas) vias de igual teor e forma, na presença de 02 (duas) testemunhas, conferindo-lhe força de título executivo extrajudicial (art. 784, III, do Código de Processo Civil).",
+    "",
+    "{{LOCAL_DATA}}.",
+    "",
+    "",
+    "________________________________________________________________________",
+    "CONTRATANTE: {{CLIENTE_NOME}}",
+    "CPF: {{CLIENTE_CPF}}",
+    "",
+    "",
+    "________________________________________________________________________",
+    "CONTRATADO: Eng. Civil Claudinei Aparecido do Nascimento",
+    "CREA/SP nº 5062270854/D – Credenciado INCRA nº WFSP",
+    "",
+    "TESTEMUNHAS:",
+    "",
+    "1.  ____________________________________________________________________",
+    "    Nome: ______________________________________________________________",
+    "    CPF: _______________________________________________________________",
+    "",
+    "2.  ____________________________________________________________________",
+    "    Nome: ______________________________________________________________",
+    "    CPF: _______________________________________________________________"
+  ].join("\n");
 
   let db = JSON.parse(localStorage.getItem('docgen_db')) || {
     perfil: {
-      nome: "SEU NOME PROFISSIONAL",
-      doc: "CPF/CNPJ e Registro",
-      qualificacao: "brasileiro, engenheiro/técnico, inscrito no CPF nº 000.000.000-00, residente e domiciliado em...",
+      nome: "CLAUDINEI APARECIDO DO NASCIMENTO",
+      doc: "Engenheiro Civil – CREA SP-5062270854/D",
+      qualificacao: "Eng. Civil Claudinei Aparecido do Nascimento, CREA/SP nº 5062270854/D, Credenciado INCRA nº WFSP, CPF nº 938.621.309-59, com endereço profissional na Rua Prefeito Odilon Claro de Oliveira, 162 - Jardim Santa Crescência - Santo Antônio da Platina/PR",
       logo: "icon.png",
-      cabecalho: "SERVIÇOS TÉCNICOS DE ENGENHARIA E TOPOGRAFIA",
-      rodape: "Documento gerado eletronicamente"
+      cabecalho: "CLAUDINEI APARECIDO DO NASCIMENTO",
+      rodape: "Santo Antônio da Platina – PR – CEP 86.430-000\nE-mail: claudinei.platina@gmail.com – Telefone (43) 99914-2273"
     },
     pastas: [
       {
         id: 1,
-        nome: "Serviços Técnicos de Georreferenciamento REURB",
+        nome: "REURB - Bairro Balsa (Jaboti/PR)",
         modelos: [
           {
             id: 101,
-            nome: "Contrato Completo REURB (10 Cláusulas)",
-            texto: modeloPadrao10Clausulas
+            nome: "Contrato REURB-E (Bairro Balsa - Jaboti/PR)",
+            texto: modeloReurbJaboti
           }
         ]
       }
@@ -521,24 +659,40 @@ E, por estarem assim justos e contratados, firmam o presente instrumento em 02 (
   }
 
   function atualizarContadores() {
-    document.getElementById('contadorClientes').innerText = `${db.clientes.length} cadastrado(s)`;
+    document.getElementById('contadorClientes').innerText = db.clientes.length + " cadastrado(s)";
   }
-
-  // CAMPOS EXTRAS DINÂMICOS
   function adicionarCampoExtra(containerId, chave = '', valor = '') {
     const container = document.getElementById(containerId);
     const row = document.createElement('div');
     row.className = 'extra-row';
-    row.innerHTML = `
-      <input type="text" class="extra-key" placeholder="Ex: Matrícula / Valor" value="${chave}" oninput="if('${containerId}'==='geradorExtras') atualizarPreview()">
-      <input type="text" class="extra-val" placeholder="Ex: 12.345 / R$ 2.500,00" value="${valor}" oninput="if('${containerId}'==='geradorExtras') atualizarPreview()">
-      <button type="button" class="action-icon delete" onclick="this.parentElement.remove(); if('${containerId}'==='geradorExtras') atualizarPreview()">✕</button>
-    `;
+    const inpK = document.createElement('input');
+    inpK.type = 'text';
+    inpK.className = 'extra-key';
+    inpK.placeholder = 'Ex: Matrícula / Observação';
+    inpK.value = chave;
+    inpK.oninput = function() { if (containerId === 'geradorExtras') atualizarPreview(); };
+
+    const inpV = document.createElement('input');
+    inpV.type = 'text';
+    inpV.className = 'extra-val';
+    inpV.placeholder = 'Ex: 12.345';
+    inpV.value = valor;
+    inpV.oninput = function() { if (containerId === 'geradorExtras') atualizarPreview(); };
+
+    const btnR = document.createElement('button');
+    btnR.type = 'button';
+    btnR.className = 'action-icon delete';
+    btnR.textContent = '✕';
+    btnR.onclick = function() { row.remove(); if (containerId === 'geradorExtras') atualizarPreview(); };
+
+    row.appendChild(inpK);
+    row.appendChild(inpV);
+    row.appendChild(btnR);
     container.appendChild(row);
   }
 
   function lerCamposExtras(containerId) {
-    const rows = document.querySelectorAll(`#${containerId} .extra-row`);
+    const rows = document.querySelectorAll('#' + containerId + ' .extra-row');
     const lista = [];
     rows.forEach(r => {
       const k = r.querySelector('.extra-key').value.trim();
@@ -548,7 +702,6 @@ E, por estarem assim justos e contratados, firmam o presente instrumento em 02 (
     return lista;
   }
 
-  // PASTAS
   function renderizarPastas() {
     const grid = document.getElementById('listaPastas');
     grid.innerHTML = '';
@@ -556,17 +709,7 @@ E, por estarem assim justos e contratados, firmam o presente instrumento em 02 (
       const div = document.createElement('div');
       div.className = 'folder-card';
       div.onclick = (e) => { if (!e.target.closest('.action-icon')) abrirPasta(p.id); };
-      div.innerHTML = `
-        <div class="folder-header">
-          <div style="font-size:26px;">📁</div>
-          <div class="folder-actions">
-            <button class="action-icon" title="Editar" onclick="editarPasta(${p.id})">✏️</button>
-            <button class="action-icon delete" title="Apagar" onclick="apagarPasta(${p.id})">🗑️</button>
-          </div>
-        </div>
-        <h4>${p.nome}</h4>
-        <span>${p.modelos.length} modelo(s)</span>
-      `;
+      div.innerHTML = '<div class="folder-header"><div style="font-size:26px;">📁</div><div class="folder-actions"><button class="action-icon" title="Editar" onclick="editarPasta(' + p.id + ')">✏️</button><button class="action-icon delete" title="Apagar" onclick="apagarPasta(' + p.id + ')">🗑️</button></div></div><h4>' + p.nome + '</h4><span>' + p.modelos.length + ' modelo(s)</span>';
       grid.appendChild(div);
     });
   }
@@ -589,13 +732,12 @@ E, por estarem assim justos e contratados, firmam o presente instrumento em 02 (
 
   function apagarPasta(id) {
     const p = db.pastas.find(x => x.id === id);
-    abrirModal("⚠️ Confirmar Exclusão", `Tem certeza que deseja apagar a pasta "${p.nome}" e todos os seus modelos? Esta ação não pode ser desfeita.`, false, "", () => {
+    abrirModal("⚠️ Confirmar Exclusão", 'Tem certeza que deseja apagar a pasta "' + p.nome + '" e todos os seus modelos? Esta ação não pode ser desfeita.', false, "", () => {
       db.pastas = db.pastas.filter(x => x.id !== id);
       salvarDB(); renderizarPastas();
     }, true);
   }
 
-  // MODELOS
   function abrirPasta(id) {
     pastaAtualId = id;
     const p = db.pastas.find(x => x.id === id);
@@ -613,17 +755,7 @@ E, por estarem assim justos e contratados, firmam o presente instrumento em 02 (
       const div = document.createElement('div');
       div.className = 'folder-card';
       div.onclick = (e) => { if (!e.target.closest('.action-icon')) editarModelo(m.id); };
-      div.innerHTML = `
-        <div class="folder-header">
-          <div style="font-size:24px;">📄</div>
-          <div class="folder-actions">
-            <button class="action-icon" onclick="editarModelo(${m.id})">✏️</button>
-            <button class="action-icon delete" onclick="apagarModelo(${m.id})">🗑️</button>
-          </div>
-        </div>
-        <h4>${m.nome}</h4>
-        <span>Clique para editar as cláusulas</span>
-      `;
+      div.innerHTML = '<div class="folder-header"><div style="font-size:24px;">📄</div><div class="folder-actions"><button class="action-icon" onclick="editarModelo(' + m.id + ')">✏️</button><button class="action-icon delete" onclick="apagarModelo(' + m.id + ')">🗑️</button></div></div><h4>' + m.nome + '</h4><span>Clique para editar as cláusulas</span>';
       grid.appendChild(div);
     });
   }
@@ -634,6 +766,13 @@ E, por estarem assim justos e contratados, firmam o presente instrumento em 02 (
     document.getElementById('editModeloTexto').value = '';
     document.getElementById('editorModeloBox').style.display = 'block';
     document.getElementById('editorModeloBox').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function carregarModeloReurbNoEditor() {
+    if (!document.getElementById('editModeloNome').value.trim()) {
+      document.getElementById('editModeloNome').value = 'Contrato REURB-E (Bairro Balsa - Jaboti/PR)';
+    }
+    document.getElementById('editModeloTexto').value = modeloReurbJaboti;
   }
 
   function editarModelo(id) {
@@ -680,19 +819,17 @@ E, por estarem assim justos e contratados, firmam o presente instrumento em 02 (
     ta.value = ta.value.substring(0, start) + tag + ta.value.substring(ta.selectionEnd);
     ta.focus();
   }
-
-  // GERADOR
   function iniciarGerador() {
     const selPasta = document.getElementById('selPasta');
-    selPasta.innerHTML = db.pastas.map(p => `<option value="${p.id}">${p.nome}</option>`).join('');
+    selPasta.innerHTML = db.pastas.map(p => '<option value="' + p.id + '">' + p.nome + '</option>').join('');
     
     const selCliente = document.getElementById('selCliente');
-    selCliente.innerHTML = `<option value="">-- Digitar manualmente --</option>` + 
-      db.clientes.map(c => `<option value="${c.id}">${c.nome} ${c.cpf ? '('+c.cpf+')' : ''}</option>`).join('');
+    selCliente.innerHTML = '<option value="">-- Digitar manualmente --</option>' + 
+      db.clientes.map(c => '<option value="' + c.id + '">' + (c.lote ? 'Lote ' + c.lote + ' - ' : '') + c.nome + (c.cpf ? ' (' + c.cpf + ')' : '') + '</option>').join('');
 
     const hoje = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
     if (!document.getElementById('cLocalData').value) {
-      document.getElementById('cLocalData').value = `Santo Antônio da Platina - PR, ${hoje}`;
+      document.getElementById('cLocalData').value = 'Jaboti/PR, ' + hoje;
     }
     carregarSelectModelos();
   }
@@ -701,7 +838,26 @@ E, por estarem assim justos e contratados, firmam o presente instrumento em 02 (
     const pId = Number(document.getElementById('selPasta').value);
     const p = db.pastas.find(x => x.id === pId);
     const selModelo = document.getElementById('selModelo');
-    selModelo.innerHTML = p ? p.modelos.map(m => `<option value="${m.id}">${m.nome}</option>`).join('') : '';
+    selModelo.innerHTML = p ? p.modelos.map(m => '<option value="' + m.id + '">' + m.nome + '</option>').join('') : '';
+    atualizarPreview();
+  }
+
+  function atualizarDetalhesPagamento() {
+    const op = document.getElementById('cPagOpcao').value;
+    document.getElementById('boxParcelas').style.display = (op === 'OP2' || op === 'OP3') ? 'block' : 'none';
+    document.getElementById('boxValorParcela').style.display = (op === 'OP2') ? 'block' : 'none';
+    document.getElementById('boxDiaComissao').style.display = (op === 'OP4') ? 'block' : 'none';
+    document.getElementById('boxAreaEspecifica').style.display = (op === 'ESP') ? 'grid' : 'none';
+
+    if (op === 'OP2') {
+      const p = Number(document.getElementById('cParcelas').value);
+      if (p > 0 && p <= 10) {
+        document.getElementById('cValorParcela').value = (3500 / p).toFixed(2).replace('.', ',');
+      }
+    }
+    if (op === 'ESP' && !document.getElementById('cEspArea').value) {
+      document.getElementById('cEspArea').value = document.getElementById('cArea').value;
+    }
     atualizarPreview();
   }
 
@@ -713,10 +869,14 @@ E, por estarem assim justos e contratados, firmam o presente instrumento em 02 (
 
     if (c) {
       document.getElementById('cNome').value = c.nome || '';
+      document.getElementById('cCpf').value = c.cpf || '';
+      document.getElementById('cRg').value = c.rg || '';
+      document.getElementById('cNasc').value = c.nasc || '';
       document.getElementById('cCivil').value = c.civil || '';
       document.getElementById('cConjuge').value = c.conjuge || '';
       document.getElementById('cProf').value = c.prof || '';
-      document.getElementById('cCpf').value = c.cpf || '';
+      document.getElementById('cLote').value = c.lote || '';
+      document.getElementById('cArea').value = c.area || '';
       document.getElementById('cEmail').value = c.email || '';
       document.getElementById('cTel').value = c.tel || '';
       document.getElementById('cEnd').value = c.end || '';
@@ -733,10 +893,14 @@ E, por estarem assim justos e contratados, firmam o presente instrumento em 02 (
     db.clientes.push({
       id: Date.now(),
       nome,
+      cpf: document.getElementById('cCpf').value,
+      rg: document.getElementById('cRg').value,
+      nasc: document.getElementById('cNasc').value,
       civil: document.getElementById('cCivil').value,
       conjuge: document.getElementById('cConjuge').value,
       prof: document.getElementById('cProf').value,
-      cpf: document.getElementById('cCpf').value,
+      lote: document.getElementById('cLote').value,
+      area: document.getElementById('cArea').value,
       email: document.getElementById('cEmail').value,
       tel: document.getElementById('cTel').value,
       end: document.getElementById('cEnd').value,
@@ -744,9 +908,8 @@ E, por estarem assim justos e contratados, firmam o presente instrumento em 02 (
     });
     salvarDB();
     iniciarGerador();
-    alert(`Cliente "${nome}" salvo na sua lista!`);
+    alert('Cliente "' + nome + '" salvo na sua lista!');
   }
-
   function atualizarPreview() {
     const pId = Number(document.getElementById('selPasta').value);
     const mId = Number(document.getElementById('selModelo').value);
@@ -754,41 +917,93 @@ E, por estarem assim justos e contratados, firmam o presente instrumento em 02 (
     const m = p ? p.modelos.find(x => x.id === mId) : null;
 
     const logoImg = document.getElementById('prevLogo');
-    if (db.perfil.logo) { logoImg.src = db.perfil.logo; logoImg.style.display = 'inline-block'; }
+    if (db.perfil.logo) { logoImg.src = db.perfil.logo; logoImg.style.display = 'block'; }
     else { logoImg.style.display = 'none'; }
 
-    document.getElementById('prevCabecalho').innerText = db.perfil.cabecalho;
+    document.getElementById('prevCabecalhoNome').innerText = db.perfil.nome || 'CLAUDINEI APARECIDO DO NASCIMENTO';
+    document.getElementById('prevCabecalhoSub').innerText = db.perfil.doc || 'Engenheiro Civil – CREA SP-5062270854/D';
     document.getElementById('prevRodape').innerText = db.perfil.rodape;
-    document.getElementById('sigContratado').innerHTML = `<strong>${db.perfil.nome}</strong><br>${db.perfil.doc}`;
-    document.getElementById('sigContratante').innerHTML = `<strong>${document.getElementById('cNome').value || 'CONTRATANTE'}</strong><br>CPF: ${document.getElementById('cCpf').value}`;
 
     if (!m) { document.getElementById('prevCorpo').innerText = "Selecione ou crie um modelo na pasta."; return; }
 
+    const temAssinaturaPropria = m.texto.includes('TESTEMUNHAS:') || m.texto.includes('CONTRATANTE:');
+    document.getElementById('blocoAssinaturasPadrao').style.display = temAssinaturaPropria ? 'none' : 'flex';
+    document.getElementById('sigContratado').innerHTML = '<strong>' + db.perfil.nome + '</strong><br>' + db.perfil.doc;
+    document.getElementById('sigContratante').innerHTML = '<strong>' + (document.getElementById('cNome').value || 'CONTRATANTE') + '</strong><br>CPF: ' + document.getElementById('cCpf').value;
+
     const conjugeVal = document.getElementById('cConjuge').value.trim();
-    const conjugeTexto = conjugeVal ? `Casado(a) com ${conjugeVal}.` : '';
+    const conjugeTexto = conjugeVal ? '\n• Cônjuge: ' + conjugeVal : '';
 
     const extrasArr = lerCamposExtras('geradorExtras');
     const extrasTexto = extrasArr.length
-      ? extrasArr.map(e => `${e.chave ? e.chave + ': ' : ''}${e.valor}`).join(' | ')
+      ? '\n' + extrasArr.map(e => '• ' + (e.chave ? e.chave + ': ' : '') + e.valor).join('\n')
       : '';
 
+    const op = document.getElementById('cPagOpcao').value;
+    const chk = (code) => (op === code ? '[ X ]' : '[   ]');
+
+    let parcelasOp2 = '____';
+    let valorParcelaOp2 = '_________';
+    if (op === 'OP2') {
+      const pVal = document.getElementById('cParcelas').value.trim();
+      const vVal = document.getElementById('cValorParcela').value.trim();
+      if (pVal) parcelasOp2 = pVal;
+      if (vVal) valorParcelaOp2 = vVal;
+      else if (Number(pVal) > 0 && Number(pVal) <= 10) {
+        valorParcelaOp2 = (3500 / Number(pVal)).toFixed(2).replace('.', ',');
+      }
+    }
+
+    const parcelasOp3 = (op === 'OP3' && document.getElementById('cParcelas').value.trim())
+      ? document.getElementById('cParcelas').value.trim() : '____';
+
+    const diaOp4 = (op === 'OP4' && document.getElementById('cDiaComissao').value.trim())
+      ? document.getElementById('cDiaComissao').value.trim() : '_____';
+
+    const espArea = (op === 'ESP' && document.getElementById('cEspArea').value.trim())
+      ? document.getElementById('cEspArea').value.trim() : '_________';
+    const espValor = (op === 'ESP' && document.getElementById('cEspValor').value.trim())
+      ? document.getElementById('cEspValor').value.trim() : '_________';
+    const espExtenso = (op === 'ESP' && document.getElementById('cEspExtenso').value.trim())
+      ? document.getElementById('cEspExtenso').value.trim() : '_______________________________';
+    const espForma = (op === 'ESP' && document.getElementById('cEspForma').value.trim())
+      ? document.getElementById('cEspForma').value.trim() : '______________________________________';
+
     let texto = m.texto
-      .replaceAll('{{CLIENTE_NOME}}', document.getElementById('cNome').value || '[NOME DO CLIENTE]')
-      .replaceAll('{{CLIENTE_ESTADO_CIVIL}}', document.getElementById('cCivil').value || '[ESTADO CIVIL]')
+      .replaceAll('{{CLIENTE_NOME}}', document.getElementById('cNome').value || '________________________________________________')
+      .replaceAll('{{CLIENTE_CPF}}', document.getElementById('cCpf').value || '__________________________')
+      .replaceAll('{{CLIENTE_RG}}', document.getElementById('cRg').value || '____________________________')
+      .replaceAll('{{CLIENTE_NASCIMENTO}}', document.getElementById('cNasc').value || '_____/_____/______')
+      .replaceAll('{{CLIENTE_ESTADO_CIVIL}}', document.getElementById('cCivil').value || '___________________')
+      .replaceAll('{{CLIENTE_PROFISSAO}}', document.getElementById('cProf').value || '_______________________')
+      .replaceAll('{{CLIENTE_ENDERECO}}', document.getElementById('cEnd').value || '________________________________________________')
+      .replaceAll('{{IMOVEL_LOTE}}', document.getElementById('cLote').value || '________')
+      .replaceAll('{{IMOVEL_AREA}}', document.getElementById('cArea').value || '________')
+      .replaceAll('{{CLIENTE_TELEFONE}}', document.getElementById('cTel').value || '(____)_________-_________')
+      .replaceAll('{{CLIENTE_EMAIL}}', document.getElementById('cEmail').value || '_________________________________________________________')
       .replaceAll('{{CLIENTE_CONJUGE}}', conjugeTexto)
-      .replaceAll('{{CLIENTE_PROFISSAO}}', document.getElementById('cProf').value || '[PROFISSÃO]')
-      .replaceAll('{{CLIENTE_CPF}}', document.getElementById('cCpf').value || '[CPF]')
-      .replaceAll('{{CLIENTE_EMAIL}}', document.getElementById('cEmail').value || '[E-MAIL]')
-      .replaceAll('{{CLIENTE_ENDERECO}}', document.getElementById('cEnd').value || '[ENDEREÇO]')
-      .replaceAll('{{CLIENTE_TELEFONE}}', document.getElementById('cTel').value || '[TELEFONE]')
       .replaceAll('{{CLIENTE_EXTRAS}}', extrasTexto)
-      .replaceAll('{{LOCAL_DATA}}', document.getElementById('cLocalData').value || '[LOCAL E DATA]')
+      .replaceAll('{{CHK_OP1}}', chk('OP1'))
+      .replaceAll('{{CHK_OP2}}', chk('OP2'))
+      .replaceAll('{{CHK_OP3}}', chk('OP3'))
+      .replaceAll('{{CHK_OP4}}', chk('OP4'))
+      .replaceAll('{{CHK_F1}}', chk('F1'))
+      .replaceAll('{{CHK_F2}}', chk('F2'))
+      .replaceAll('{{CHK_F3}}', chk('F3'))
+      .replaceAll('{{CHK_ESP}}', chk('ESP'))
+      .replaceAll('{{PAG_PARCELAS_OP2}}', parcelasOp2)
+      .replaceAll('{{PAG_VALOR_PARCELA_OP2}}', valorParcelaOp2)
+      .replaceAll('{{PAG_PARCELAS_OP3}}', parcelasOp3)
+      .replaceAll('{{PAG_DIA_OP4}}', diaOp4)
+      .replaceAll('{{ESP_AREA}}', espArea)
+      .replaceAll('{{ESP_VALOR}}', espValor)
+      .replaceAll('{{ESP_EXTENSO}}', espExtenso)
+      .replaceAll('{{ESP_FORMA}}', espForma)
+      .replaceAll('{{LOCAL_DATA}}', document.getElementById('cLocalData').value || 'Jaboti/PR, ____ de ______________ de 202__')
       .replaceAll('{{MEUS_DADOS}}', db.perfil.qualificacao);
 
     document.getElementById('prevCorpo').innerText = texto;
   }
-
-  // CLIENTES CRUD
   function salvarCliente() {
     const nome = document.getElementById('ncNome').value.trim();
     if (!nome) return alert("Informe o nome do cliente.");
@@ -796,10 +1011,14 @@ E, por estarem assim justos e contratados, firmam o presente instrumento em 02 (
     const dados = {
       id: clienteEditandoId || Date.now(),
       nome,
+      cpf: document.getElementById('ncCpf').value,
+      rg: document.getElementById('ncRg').value,
+      nasc: document.getElementById('ncNasc').value,
       civil: document.getElementById('ncCivil').value,
       conjuge: document.getElementById('ncConjuge').value,
       prof: document.getElementById('ncProf').value,
-      cpf: document.getElementById('ncCpf').value,
+      lote: document.getElementById('ncLote').value,
+      area: document.getElementById('ncArea').value,
       email: document.getElementById('ncEmail').value,
       tel: document.getElementById('ncTel').value,
       end: document.getElementById('ncEnd').value,
@@ -825,10 +1044,14 @@ E, por estarem assim justos e contratados, firmam o presente instrumento em 02 (
     document.getElementById('tituloFormCliente').innerText = "✏️ Editando Cliente: " + c.nome;
     document.getElementById('btnCancelarEdicaoCliente').style.display = 'inline-flex';
     document.getElementById('ncNome').value = c.nome || '';
+    document.getElementById('ncCpf').value = c.cpf || '';
+    document.getElementById('ncRg').value = c.rg || '';
+    document.getElementById('ncNasc').value = c.nasc || '';
     document.getElementById('ncCivil').value = c.civil || '';
     document.getElementById('ncConjuge').value = c.conjuge || '';
     document.getElementById('ncProf').value = c.prof || '';
-    document.getElementById('ncCpf').value = c.cpf || '';
+    document.getElementById('ncLote').value = c.lote || '';
+    document.getElementById('ncArea').value = c.area || '';
     document.getElementById('ncEmail').value = c.email || '';
     document.getElementById('ncTel').value = c.tel || '';
     document.getElementById('ncEnd').value = c.end || '';
@@ -843,7 +1066,7 @@ E, por estarem assim justos e contratados, firmam o presente instrumento em 02 (
     clienteEditandoId = null;
     document.getElementById('tituloFormCliente').innerText = "Cadastrar Novo Cliente";
     document.getElementById('btnCancelarEdicaoCliente').style.display = 'none';
-    ['ncNome','ncCivil','ncConjuge','ncProf','ncCpf','ncEmail','ncTel','ncEnd'].forEach(id => document.getElementById(id).value = '');
+    ['ncNome','ncCpf','ncRg','ncNasc','ncCivil','ncConjuge','ncProf','ncLote','ncArea','ncEmail','ncTel','ncEnd'].forEach(id => document.getElementById(id).value = '');
     document.getElementById('clienteExtras').innerHTML = '';
   }
 
@@ -851,27 +1074,19 @@ E, por estarem assim justos e contratados, firmam o presente instrumento em 02 (
     const filtro = (document.getElementById('buscaCliente')?.value || '').toLowerCase();
     const tbody = document.getElementById('tabelaClientes');
     const filtrados = db.clientes.filter(c =>
-      c.nome.toLowerCase().includes(filtro) || (c.cpf && c.cpf.toLowerCase().includes(filtro))
+      c.nome.toLowerCase().includes(filtro) ||
+      (c.cpf && c.cpf.toLowerCase().includes(filtro)) ||
+      (c.lote && c.lote.toLowerCase().includes(filtro))
     );
 
     tbody.innerHTML = filtrados.map(c => {
-      const extrasResumo = [
-        c.conjuge ? `Cônjuge: ${c.conjuge}` : '',
-        ...(c.extras || []).map(e => `${e.chave}: ${e.valor}`)
-      ].filter(Boolean).join(' • ');
-
-      return `
-        <tr>
-          <td><strong>${c.nome}</strong><br><span style="font-size:11px; color:var(--muted);">${c.prof || ''}</span></td>
-          <td>${c.cpf || '-'}</td>
-          <td>${c.email || ''}<br><span style="font-size:11px; color:var(--muted);">${c.tel || ''}</span></td>
-          <td style="font-size:12px; color:var(--muted); max-width:220px;">${extrasResumo || '-'}</td>
-          <td>
-            <button class="action-icon" title="Editar" onclick="editarCliente(${c.id})">✏️</button>
-            <button class="action-icon delete" title="Apagar" onclick="apagarCliente(${c.id})">🗑️</button>
-          </td>
-        </tr>
-      `;
+      return '<tr>' +
+        '<td><strong>' + c.nome + '</strong><br><span style="font-size:11px; color:var(--muted);">' + (c.prof || '') + '</span></td>' +
+        '<td>' + (c.lote ? 'Lote ' + c.lote : '-') + '<br><span style="font-size:11px; color:var(--muted);">' + (c.area ? c.area + ' m²' : '') + '</span></td>' +
+        '<td>CPF: ' + (c.cpf || '-') + '<br><span style="font-size:11px; color:var(--muted);">RG: ' + (c.rg || '-') + '</span></td>' +
+        '<td>' + (c.tel || '') + '<br><span style="font-size:11px; color:var(--muted);">' + (c.email || '') + '</span></td>' +
+        '<td><button class="action-icon" title="Editar" onclick="editarCliente(' + c.id + ')">✏️</button> <button class="action-icon delete" title="Apagar" onclick="apagarCliente(' + c.id + ')">🗑️</button></td>' +
+      '</tr>';
     }).join('');
   }
 
@@ -882,13 +1097,11 @@ E, por estarem assim justos e contratados, firmam o presente instrumento em 02 (
     }, true);
   }
 
-  // PERFIL E BACKUP
   function carregarPerfilForm() {
     document.getElementById('pNome').value = db.perfil.nome;
     document.getElementById('pDoc').value = db.perfil.doc;
     document.getElementById('pQualificacao').value = db.perfil.qualificacao;
     document.getElementById('pLogoUrl').value = db.perfil.logo;
-    document.getElementById('pCabecalho').value = db.perfil.cabecalho;
     document.getElementById('pRodape').value = db.perfil.rodape;
   }
 
@@ -906,7 +1119,7 @@ E, por estarem assim justos e contratados, firmam o presente instrumento em 02 (
       doc: document.getElementById('pDoc').value,
       qualificacao: document.getElementById('pQualificacao').value,
       logo: document.getElementById('pLogoUrl').value,
-      cabecalho: document.getElementById('pCabecalho').value,
+      cabecalho: document.getElementById('pNome').value,
       rodape: document.getElementById('pRodape').value
     };
     salvarDB();
@@ -921,7 +1134,7 @@ E, por estarem assim justos e contratados, firmam o presente instrumento em 02 (
     const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `backup-meuscontratos-${new Date().toISOString().slice(0,10)}.json`;
+    a.download = 'backup-meuscontratos-' + new Date().toISOString().slice(0,10) + '.json';
     a.click();
   }
 
@@ -936,7 +1149,7 @@ E, por estarem assim justos e contratados, firmam o presente instrumento em 02 (
         db = dados;
         salvarDB();
         document.getElementById('modalBackup').style.display = 'none';
-        alert(`Backup restaurado com sucesso! (${db.clientes.length} clientes e ${db.pastas.length} pastas carregados)`);
+        alert('Backup restaurado com sucesso! (' + db.clientes.length + ' clientes e ' + db.pastas.length + ' pastas carregados)');
         mudarTela('home');
       } catch (err) {
         alert("Erro ao ler o arquivo. Certifique-se de selecionar um backup .JSON válido gerado pelo app.");
@@ -946,7 +1159,6 @@ E, por estarem assim justos e contratados, firmam o presente instrumento em 02 (
     e.target.value = '';
   }
 
-  // MODAL GERAL
   function abrirModal(titulo, texto, comInput, valorInput, callback, perigo = false) {
     document.getElementById('modalTitulo').innerText = titulo;
     document.getElementById('modalTexto').innerText = texto;
@@ -963,10 +1175,10 @@ E, por estarem assim justos e contratados, firmam o presente instrumento em 02 (
     document.getElementById('modalBox').style.display = 'none';
   }
 
-  // INICIALIZAR
   renderizarPastas();
   atualizarContadores();
 </script>
 
 </body>
 </html>
+
