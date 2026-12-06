@@ -40,6 +40,9 @@
     }
     header h1 { font-size: 18px; color: var(--primary); margin: 0; display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .badge { background: #dbeafe; color: var(--accent); font-size: 11px; padding: 3px 8px; border-radius: 12px; font-weight: 600; }
+    .sync-badge { background: #dcfce7; color: #15803d; font-size: 11px; padding: 3px 8px; border-radius: 12px; font-weight: 600; }
+    .sync-badge.saving { background: #fef3c7; color: #b45309; }
+    .sync-badge.offline { background: #fee2e2; color: #b91c1c; }
 
     .container { max-width: 1140px; margin: 28px auto; padding: 0 20px; }
     .view { display: none; }
@@ -96,7 +99,6 @@
     th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
     th { background: #f8fafc; color: var(--muted); font-weight: 600; }
 
-    /* Folha A4 para Prévia e PDF (Padrão Papel Timbrado) */
     .a4-preview {
       background: white;
       width: 210mm;
@@ -129,10 +131,19 @@
     .var-tag { display: inline-block; background: #eff6ff; color: var(--accent); border: 1px solid #bfdbfe; padding: 3px 8px; border-radius: 5px; font-size: 11px; margin: 2px; cursor: pointer; font-family: monospace; font-weight: 600; }
     .var-tag:hover { background: #dbeafe; }
 
-        @media print {
+    #authScreen {
+      position: fixed; inset: 0; background: var(--bg); z-index: 200;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .auth-card {
+      background: white; border: 1px solid var(--border); border-radius: 14px;
+      padding: 28px; width: 100%; max-width: 390px; box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    }
+
+    @media print {
       @page { size: A4; margin: 12mm 15mm 12mm 15mm; }
       body { background: white; }
-      header, .no-print { display: none !important; }
+      header, .no-print, #authScreen { display: none !important; }
       .container { margin: 0; padding: 0; max-width: 100%; }
       .a4-preview {
         box-shadow: none;
@@ -152,21 +163,47 @@
 </head>
 <body>
 
+<div id="authScreen" class="no-print">
+  <div class="auth-card">
+    <div style="text-align:center; margin-bottom:18px;">
+      <img src="icon.png" alt="" style="width:48px; height:48px; border-radius:10px; margin-bottom:8px;" onerror="this.style.display='none'">
+      <h2 style="margin:0; font-size:20px; color:var(--primary);">Gerador de Contratos Pro</h2>
+      <p style="margin:4px 0 0 0; font-size:13px; color:var(--muted);">Entre para sincronizar seus dados na nuvem</p>
+    </div>
+    <div id="authLoading" style="text-align:center; padding:20px; font-size:14px; color:var(--muted);">
+      Verificando conexão com a nuvem...
+    </div>
+    <form id="authForm" style="display:none;" onsubmit="fazerLogin(event)">
+      <div style="margin-bottom:12px;">
+        <label>E-mail cadastrado no Firebase</label>
+        <input type="email" id="loginEmail" required placeholder="seuemail@gmail.com">
+      </div>
+      <div style="margin-bottom:16px;">
+        <label>Senha</label>
+        <input type="password" id="loginSenha" required placeholder="••••••••">
+      </div>
+      <div id="loginErro" style="display:none; background:#fee2e2; color:#b91c1c; padding:8px 12px; border-radius:8px; font-size:12px; margin-bottom:12px;"></div>
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:11px;">🔐 Entrar e Sincronizar</button>
+    </form>
+  </div>
+</div>
+
 <header class="no-print">
   <h1 onclick="mudarTela('home')">
     <img src="icon.png" alt="" style="width:26px; height:26px; border-radius:6px;" onerror="this.style.display='none'">
     Gerador de Contratos <span class="badge">Pro</span>
+    <span id="syncStatus" class="sync-badge">☁️ Conectando...</span>
   </h1>
   <div style="display:flex; gap:8px; flex-wrap:wrap;">
     <button id="btnInstalarApp" class="btn btn-success" style="display:none;">📲 Instalar App</button>
     <button class="btn btn-cancel" onclick="mudarTela('home')">🏠 Início</button>
     <button class="btn btn-primary" onclick="mudarTela('gerador')">⚡ Gerar Contrato</button>
+    <button class="btn btn-cancel btn-sm" onclick="sairConta()" title="Sair da conta">Sair</button>
   </div>
 </header>
 
 <div class="container">
 
-  <!-- TELA 1: INÍCIO -->
   <div id="view-home" class="view active">
     <div class="section-title">Acesso Rápido</div>
     <div class="quick-grid">
@@ -210,7 +247,6 @@
     <div class="folders-grid" id="listaPastas"></div>
   </div>
 
-  <!-- TELA 2: GERENCIAR PASTA E MODELOS -->
   <div id="view-pasta" class="view">
     <div class="section-title">
       <span id="tituloPastaAberta">Pasta</span>
@@ -275,7 +311,6 @@
       </div>
     </div>
   </div>
-  <!-- TELA 3: GERADOR DE CONTRATO -->
   <div id="view-gerador" class="view">
     <div class="panel no-print">
       <div class="section-title" style="margin-bottom:12px;">
@@ -385,7 +420,6 @@
       <div class="doc-footer" id="prevRodape"></div>
     </div>
   </div>
-  <!-- TELA 4: CADASTRO DE CLIENTES -->
   <div id="view-clientes" class="view">
     <div class="panel">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
@@ -434,7 +468,6 @@
     </div>
   </div>
 
-  <!-- TELA 5: MEU PERFIL & LOGO -->
   <div id="view-perfil" class="view">
     <div class="panel">
       <h3 style="margin-top:0;">Meus Dados Profissionais (Contratado)</h3>
@@ -466,7 +499,6 @@
 
 </div>
 
-<!-- MODAL GERAL -->
 <div class="modal-overlay" id="modalBox">
   <div class="modal-box">
     <h3 id="modalTitulo" style="margin-top:0;"></h3>
@@ -479,12 +511,11 @@
   </div>
 </div>
 
-<!-- MODAL DE BACKUP E RESTAURAÇÃO -->
 <div class="modal-overlay" id="modalBackup">
   <div class="modal-box">
     <h3 style="margin-top:0;">💾 Backup e Restauração de Dados</h3>
     <p style="font-size:13px; color:var(--muted); line-height:1.5;">
-      Guarde uma cópia de segurança dos seus clientes, pastas e modelos. Caso troque de celular/computador ou reinstale o app, basta selecionar o arquivo salvo abaixo.
+      Seus dados já são sincronizados automaticamente na nuvem, mas você também pode guardar uma cópia de segurança no aparelho.
     </p>
     <div style="background:#f8fafc; padding:14px; border-radius:8px; border:1px solid var(--border); margin-bottom:14px;">
       <strong style="font-size:13px; display:block; margin-bottom:6px;">1. Salvar Cópia de Segurança</strong>
@@ -500,7 +531,112 @@
     </div>
   </div>
 </div>
+<script type="module">
+    import { initializeApp } from "https://gstatic.com";
+  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://gstatic.com";
+  import { getFirestore, doc, setDoc, onSnapshot, enableIndexedDbPersistence } from "https://gstatic.com";
 
+  const firebaseConfig = {
+    apiKey: "AIzaSyD1tn-Yar0N8CkUUyGiP-xiAVAc6IZdHos",
+    authDomain: "https://firebaseapp.com",
+
+    projectId: "gestao-servicos-8c702",
+    storageBucket: "gestao-servicos-8c702.firebasestorage.app",
+    messagingSenderId: "1057804545721",
+    appId: "1:1057804545721:web:143524d60537617c15b568"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const firestore = getFirestore(app);
+
+  enableIndexedDbPersistence(firestore).catch(() => {});
+
+  let usuarioAtual = null;
+  let unsubscribeDoc = null;
+
+  function atualizarStatusSync(texto, tipo = '') {
+    const el = document.getElementById('syncStatus');
+    if (!el) return;
+    el.innerText = texto;
+    el.className = 'sync-badge ' + tipo;
+  }
+
+  window.fazerLogin = async function(e) {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value.trim();
+    const senha = document.getElementById('loginSenha').value;
+    const erroBox = document.getElementById('loginErro');
+    erroBox.style.display = 'none';
+    try {
+      await signInWithEmailAndPassword(auth, email, senha);
+    } catch (err) {
+      erroBox.innerText = "E-mail ou senha incorretos. Verifique os dados cadastrados no Firebase.";
+      erroBox.style.display = 'block';
+    }
+  };
+
+  window.sairConta = async function() {
+    if (confirm("Deseja desconectar sua conta deste dispositivo?")) {
+      await signOut(auth);
+    }
+  };
+
+  onAuthStateChanged(auth, (user) => {
+    document.getElementById('authLoading').style.display = 'none';
+    if (user) {
+      usuarioAtual = user;
+      document.getElementById('authScreen').style.display = 'none';
+      iniciarSincronizacaoNuvem(user.uid);
+    } else {
+      usuarioAtual = null;
+      if (unsubscribeDoc) { unsubscribeDoc(); unsubscribeDoc = null; }
+      document.getElementById('authScreen').style.display = 'flex';
+      document.getElementById('authForm').style.display = 'block';
+      atualizarStatusSync('Desconectado', 'offline');
+    }
+  });
+
+  function iniciarSincronizacaoNuvem(uid) {
+    atualizarStatusSync('🔄 Sincronizando...', 'saving');
+    const docRef = doc(firestore, "usuarios", uid, "dados", "contratos_pro");
+
+    unsubscribeDoc = onSnapshot(docRef, { includeMetadataChanges: true }, async (snap) => {
+      if (snap.exists()) {
+        const dadosNuvem = snap.data();
+        if (dadosNuvem && dadosNuvem.pastas) {
+          db = dadosNuvem;
+          localStorage.setItem('docgen_db', JSON.stringify(db));
+          atualizarInterfaceGeral();
+        }
+        if (snap.metadata.fromCache && !navigator.onLine) {
+          atualizarStatusSync('📴 Offline (Salvo no aparelho)', 'offline');
+        } else {
+          atualizarStatusSync('☁️ Sincronizado', '');
+        }
+      } else {
+        await setDoc(docRef, db);
+        atualizarStatusSync('☁️ Sincronizado', '');
+      }
+    }, (error) => {
+      console.error("Erro na sincronização:", error);
+      atualizarStatusSync('⚠️ Erro de conexão', 'offline');
+    });
+  }
+
+  window.salvarNaNuvem = async function() {
+    if (!usuarioAtual) return;
+    atualizarStatusSync('⏳ Salvando...', 'saving');
+    try {
+      const docRef = doc(firestore, "usuarios", usuarioAtual.uid, "dados", "contratos_pro");
+      await setDoc(docRef, JSON.parse(JSON.stringify(db)));
+      atualizarStatusSync('☁️ Sincronizado', '');
+    } catch (err) {
+      console.error("Erro ao salvar na nuvem:", err);
+      atualizarStatusSync('⚠️ Pendente (Offline)', 'offline');
+    }
+  };
+</script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
@@ -592,42 +728,7 @@
     "g) Eventuais estudos ambientais específicos (ex.: Estudo Técnico Ambiental – ETA, licenciamento junto ao IAT/PR) ou projetos complementares de engenharia civil/infraestrutura exigidos por órgãos públicos.",
     "",
     "CLÁUSULA QUINTA – DO PRAZO, CONDIÇÕES DE EXECUÇÃO E AUTORIZAÇÃO DE ACESSO",
-    "5.1. Os trabalhos técnicos serão iniciados após a assinatura dos contratos do quórum mínimo (18 unidades) e a efetivação dos pagamentos iniciais.",
-    "5.2. Por depender de condições climáticas favoráveis (ausência de chuvas e ventos fortes para voo de drone e rastreio RTK GNSS), da liberação de acesso às propriedades, da entrega do cadastro completo de ocupantes e confrontantes pelo Advogado constituído e de alinhamentos técnicos com a Prefeitura de Jaboti/PR, a execução seguirá cronograma contínuo por etapas informado ao representante/Comissão de Moradores, sem fixação de prazo rígido em dias corridos.",
-    "5.3. O CONTRATANTE declara plena ciência de que a conclusão final do processo administrativo e a expedição das matrículas individuais dependem exclusivamente da agilidade dos moradores na entrega documental, dos trâmites internos da Prefeitura Municipal de Jaboti/PR e do Cartório de Registro de Imóveis de Tomazina/PR, não podendo eventual morosidade externa ser imputada ao CONTRATADO.",
-    "5.4. Autorização de Acesso e Sobrevoo: O CONTRATANTE autoriza expressamente a entrada do CONTRATADO e de sua equipe técnica em sua propriedade, bem como o sobrevoo com drone sobre toda a área e edificações, para fins exclusivos de medição topográfica dos limites do lote e levantamento das dimensões externas das construções e benfeitorias existentes.",
-    "5.5. Condição de Entrega Técnica: A entrega final das peças técnicas individuais assinadas (memorial descritivo e ART) fica expressamente condicionada à plena quitação dos valores previstos na Cláusula Terceira (ou confirmação integral da transação via cartão de crédito).",
-    "",
-    "CLÁUSULA SEXTA – DA RESCISÃO E DO FORO",
-    "6.1. Em caso de desistência imotivada por parte do CONTRATANTE após o início dos trabalhos de campo/mobilização, não haverá devolução dos valores já pagos, os quais servirão para amortizar os custos operacionais, deslocamentos e horas técnicas já despendidas.",
-    "6.2. As partes elegem o Foro da Comarca de Tomazina/PR (jurisdição do Município de Jaboti/PR) para dirimir quaisquer dúvidas oriundas deste contrato, renunciando a qualquer outro.",
-    "",
-    "E, por estarem justos e contratados, assinam o presente instrumento em 02 (duas) vias de igual teor e forma, na presença de 02 (duas) testemunhas, conferindo-lhe força de título executivo extrajudicial (art. 784, III, do Código de Processo Civil).",
-    "",
-    "{{LOCAL_DATA}}.",
-    "",
-    "",
-    "________________________________________________________________________",
-    "CONTRATANTE: {{CLIENTE_NOME}}",
-    "CPF: {{CLIENTE_CPF}}",
-    "",
-    "",
-    "________________________________________________________________________",
-    "CONTRATADO: Eng. Civil Claudinei Aparecido do Nascimento",
-    "CREA/SP nº 5062270854/D – Credenciado INCRA nº WFSP",
-    "",
-    "TESTEMUNHAS:",
-    "",
-    "1.  ____________________________________________________________________",
-    "    Nome: ______________________________________________________________",
-    "    CPF: _______________________________________________________________",
-    "",
-    "2.  ____________________________________________________________________",
-    "    Nome: ______________________________________________________________",
-    "    CPF: _______________________________________________________________"
-  ].join("\n");
-
-  let db = JSON.parse(localStorage.getItem('docgen_db')) || {
+  var db = JSON.parse(localStorage.getItem('docgen_db')) || {
     perfil: {
       nome: "CLAUDINEI APARECIDO DO NASCIMENTO",
       doc: "Engenheiro Civil – CREA SP-5062270854/D",
@@ -659,6 +760,16 @@
   function salvarDB() {
     localStorage.setItem('docgen_db', JSON.stringify(db));
     atualizarContadores();
+    if (window.salvarNaNuvem) window.salvarNaNuvem();
+  }
+
+  function atualizarInterfaceGeral() {
+    atualizarContadores();
+    if (document.getElementById('view-home').classList.contains('active')) renderizarPastas();
+    if (document.getElementById('view-pasta').classList.contains('active') && pastaAtualId) renderizarModelos();
+    if (document.getElementById('view-clientes').classList.contains('active')) renderizarClientes();
+    if (document.getElementById('view-perfil').classList.contains('active')) carregarPerfilForm();
+    if (document.getElementById('view-gerador').classList.contains('active')) iniciarGerador();
   }
 
   function mudarTela(tela) {
@@ -673,6 +784,7 @@
   function atualizarContadores() {
     document.getElementById('contadorClientes').innerText = db.clientes.length + " cadastrado(s)";
   }
+
   function adicionarCampoExtra(containerId, chave = '', valor = '') {
     const container = document.getElementById(containerId);
     const row = document.createElement('div');
@@ -761,6 +873,7 @@
 
   function renderizarModelos() {
     const p = db.pastas.find(x => x.id === pastaAtualId);
+    if (!p) return;
     const grid = document.getElementById('listaModelosPasta');
     grid.innerHTML = '';
     p.modelos.forEach(m => {
@@ -831,14 +944,18 @@
     ta.value = ta.value.substring(0, start) + tag + ta.value.substring(ta.selectionEnd);
     ta.focus();
   }
+
   function iniciarGerador() {
     const selPasta = document.getElementById('selPasta');
+    const pastaAntes = selPasta.value;
     selPasta.innerHTML = db.pastas.map(p => '<option value="' + p.id + '">' + p.nome + '</option>').join('');
-    
+    if (pastaAntes && db.pastas.some(p => String(p.id) === pastaAntes)) selPasta.value = pastaAntes;
+
     const selCliente = document.getElementById('selCliente');
+    const cliAntes = selCliente.value;
     selCliente.innerHTML = '<option value="">-- Digitar manualmente --</option>' + 
       db.clientes.map(c => '<option value="' + c.id + '">' + (c.lote ? 'Lote ' + c.lote + ' - ' : '') + c.nome + (c.cpf ? ' (' + c.cpf + ')' : '') + '</option>').join('');
-
+    if (cliAntes && db.clientes.some(c => String(c.id) === cliAntes)) selCliente.value = cliAntes;
     const hoje = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
     if (!document.getElementById('cLocalData').value) {
       document.getElementById('cLocalData').value = 'Jaboti/PR, ' + hoje;
@@ -850,7 +967,9 @@
     const pId = Number(document.getElementById('selPasta').value);
     const p = db.pastas.find(x => x.id === pId);
     const selModelo = document.getElementById('selModelo');
+    const modAntes = selModelo.value;
     selModelo.innerHTML = p ? p.modelos.map(m => '<option value="' + m.id + '">' + m.nome + '</option>').join('') : '';
+    if (p && modAntes && p.modelos.some(m => String(m.id) === modAntes)) selModelo.value = modAntes;
     atualizarPreview();
   }
 
@@ -920,8 +1039,9 @@
     });
     salvarDB();
     iniciarGerador();
-    alert('Cliente "' + nome + '" salvo na sua lista!');
+    alert('Cliente "' + nome + '" salvo na sua lista e sincronizado na nuvem!');
   }
+
   function atualizarPreview() {
     const pId = Number(document.getElementById('selPasta').value);
     const mId = Number(document.getElementById('selModelo').value);
@@ -1015,186 +1135,11 @@
       .replaceAll('{{MEUS_DADOS}}', db.perfil.qualificacao);
 
     const textoFormatado = texto
-  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-  .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-document.getElementById('prevCorpo').innerHTML = textoFormatado;
-
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    document.getElementById('prevCorpo').innerHTML = textoFormatado;
   }
+
   function salvarCliente() {
-    const nome = document.getElementById('ncNome').value.trim();
-    if (!nome) return alert("Informe o nome do cliente.");
 
-    const dados = {
-      id: clienteEditandoId || Date.now(),
-      nome,
-      cpf: document.getElementById('ncCpf').value,
-      rg: document.getElementById('ncRg').value,
-      nasc: document.getElementById('ncNasc').value,
-      civil: document.getElementById('ncCivil').value,
-      conjuge: document.getElementById('ncConjuge').value,
-      prof: document.getElementById('ncProf').value,
-      lote: document.getElementById('ncLote').value,
-      area: document.getElementById('ncArea').value,
-      email: document.getElementById('ncEmail').value,
-      tel: document.getElementById('ncTel').value,
-      end: document.getElementById('ncEnd').value,
-      extras: lerCamposExtras('clienteExtras')
-    };
-
-    if (clienteEditandoId) {
-      const idx = db.clientes.findIndex(x => x.id === clienteEditandoId);
-      db.clientes[idx] = dados;
-    } else {
-      db.clientes.push(dados);
-    }
-
-    limparFormCliente();
-    salvarDB();
-    renderizarClientes();
-  }
-
-  function editarCliente(id) {
-    const c = db.clientes.find(x => x.id === id);
-    if (!c) return;
-    clienteEditandoId = id;
-    document.getElementById('tituloFormCliente').innerText = "✏️ Editando Cliente: " + c.nome;
-    document.getElementById('btnCancelarEdicaoCliente').style.display = 'inline-flex';
-    document.getElementById('ncNome').value = c.nome || '';
-    document.getElementById('ncCpf').value = c.cpf || '';
-    document.getElementById('ncRg').value = c.rg || '';
-    document.getElementById('ncNasc').value = c.nasc || '';
-    document.getElementById('ncCivil').value = c.civil || '';
-    document.getElementById('ncConjuge').value = c.conjuge || '';
-    document.getElementById('ncProf').value = c.prof || '';
-    document.getElementById('ncLote').value = c.lote || '';
-    document.getElementById('ncArea').value = c.area || '';
-    document.getElementById('ncEmail').value = c.email || '';
-    document.getElementById('ncTel').value = c.tel || '';
-    document.getElementById('ncEnd').value = c.end || '';
-
-    const container = document.getElementById('clienteExtras');
-    container.innerHTML = '';
-    if (c.extras) c.extras.forEach(ex => adicionarCampoExtra('clienteExtras', ex.chave, ex.valor));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function limparFormCliente() {
-    clienteEditandoId = null;
-    document.getElementById('tituloFormCliente').innerText = "Cadastrar Novo Cliente";
-    document.getElementById('btnCancelarEdicaoCliente').style.display = 'none';
-    ['ncNome','ncCpf','ncRg','ncNasc','ncCivil','ncConjuge','ncProf','ncLote','ncArea','ncEmail','ncTel','ncEnd'].forEach(id => document.getElementById(id).value = '');
-    document.getElementById('clienteExtras').innerHTML = '';
-  }
-
-  function renderizarClientes() {
-    const filtro = (document.getElementById('buscaCliente')?.value || '').toLowerCase();
-    const tbody = document.getElementById('tabelaClientes');
-    const filtrados = db.clientes.filter(c =>
-      c.nome.toLowerCase().includes(filtro) ||
-      (c.cpf && c.cpf.toLowerCase().includes(filtro)) ||
-      (c.lote && c.lote.toLowerCase().includes(filtro))
-    );
-
-    tbody.innerHTML = filtrados.map(c => {
-      return '<tr>' +
-        '<td><strong>' + c.nome + '</strong><br><span style="font-size:11px; color:var(--muted);">' + (c.prof || '') + '</span></td>' +
-        '<td>' + (c.lote ? 'Lote ' + c.lote : '-') + '<br><span style="font-size:11px; color:var(--muted);">' + (c.area ? c.area + ' m²' : '') + '</span></td>' +
-        '<td>CPF: ' + (c.cpf || '-') + '<br><span style="font-size:11px; color:var(--muted);">RG: ' + (c.rg || '-') + '</span></td>' +
-        '<td>' + (c.tel || '') + '<br><span style="font-size:11px; color:var(--muted);">' + (c.email || '') + '</span></td>' +
-        '<td><button class="action-icon" title="Editar" onclick="editarCliente(' + c.id + ')">✏️</button> <button class="action-icon delete" title="Apagar" onclick="apagarCliente(' + c.id + ')">🗑️</button></td>' +
-      '</tr>';
-    }).join('');
-  }
-
-  function apagarCliente(id) {
-    abrirModal("⚠️ Remover Cliente", "Deseja excluir este cliente da sua lista salva?", false, "", () => {
-      db.clientes = db.clientes.filter(x => x.id !== id);
-      salvarDB(); renderizarClientes();
-    }, true);
-  }
-
-  function carregarPerfilForm() {
-    document.getElementById('pNome').value = db.perfil.nome;
-    document.getElementById('pDoc').value = db.perfil.doc;
-    document.getElementById('pQualificacao').value = db.perfil.qualificacao;
-    document.getElementById('pLogoUrl').value = db.perfil.logo;
-    document.getElementById('pRodape').value = db.perfil.rodape;
-  }
-
-  function uploadLogo(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => { document.getElementById('pLogoUrl').value = reader.result; };
-    reader.readAsDataURL(file);
-  }
-
-  function salvarPerfil() {
-    db.perfil = {
-      nome: document.getElementById('pNome').value,
-      doc: document.getElementById('pDoc').value,
-      qualificacao: document.getElementById('pQualificacao').value,
-      logo: document.getElementById('pLogoUrl').value,
-      cabecalho: document.getElementById('pNome').value,
-      rodape: document.getElementById('pRodape').value
-    };
-    salvarDB();
-    alert("Configurações salvas com sucesso!");
-  }
-
-  function abrirModalBackup() {
-    document.getElementById('modalBackup').style.display = 'flex';
-  }
-
-  function exportarBackup() {
-    const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'backup-meuscontratos-' + new Date().toISOString().slice(0,10) + '.json';
-    a.click();
-  }
-
-  function importarBackup(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const dados = JSON.parse(reader.result);
-        if (!dados.pastas || !dados.clientes) throw new Error("Arquivo inválido");
-        db = dados;
-        salvarDB();
-        document.getElementById('modalBackup').style.display = 'none';
-        alert('Backup restaurado com sucesso! (' + db.clientes.length + ' clientes e ' + db.pastas.length + ' pastas carregados)');
-        mudarTela('home');
-      } catch (err) {
-        alert("Erro ao ler o arquivo. Certifique-se de selecionar um backup .JSON válido gerado pelo app.");
-      }
-    };
-    reader.readAsText(file);
-    e.target.value = '';
-  }
-
-  function abrirModal(titulo, texto, comInput, valorInput, callback, perigo = false) {
-    document.getElementById('modalTitulo').innerText = titulo;
-    document.getElementById('modalTexto').innerText = texto;
-    const inp = document.getElementById('modalInput');
-    inp.style.display = comInput ? 'block' : 'none';
-    inp.value = valorInput;
-    const btn = document.getElementById('modalConfirmar');
-    btn.className = perigo ? 'btn btn-danger' : 'btn btn-primary';
-    btn.onclick = () => { callback(inp.value); fecharModal(); };
-    document.getElementById('modalBox').style.display = 'flex';
-  }
-
-  function fecharModal() {
-    document.getElementById('modalBox').style.display = 'none';
-  }
-
-  renderizarPastas();
-  atualizarContadores();
-</script>
-
-</body>
-</html>
 
