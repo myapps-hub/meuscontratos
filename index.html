@@ -532,14 +532,13 @@
   </div>
 </div>
 <script type="module">
-    import { initializeApp } from "https://gstatic.com";
-  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://gstatic.com";
-  import { getFirestore, doc, setDoc, onSnapshot, enableIndexedDbPersistence } from "https://gstatic.com";
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+  import { getFirestore, doc, setDoc, onSnapshot, enableIndexedDbPersistence } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyD1tn-Yar0N8CkUUyGiP-xiAVAc6IZdHos",
-    authDomain: "https://firebaseapp.com",
-
+    authDomain: "gestao-servicos-8c702.firebaseapp.com",
     projectId: "gestao-servicos-8c702",
     storageBucket: "gestao-servicos-8c702.firebasestorage.app",
     messagingSenderId: "1057804545721",
@@ -728,7 +727,42 @@
     "g) Eventuais estudos ambientais específicos (ex.: Estudo Técnico Ambiental – ETA, licenciamento junto ao IAT/PR) ou projetos complementares de engenharia civil/infraestrutura exigidos por órgãos públicos.",
     "",
     "CLÁUSULA QUINTA – DO PRAZO, CONDIÇÕES DE EXECUÇÃO E AUTORIZAÇÃO DE ACESSO",
-  var db = JSON.parse(localStorage.getItem('docgen_db')) || {
+      "5.1. Os trabalhos técnicos serão iniciados após a assinatura dos contratos do quórum mínimo (18 unidades) e a efetivação dos pagamentos iniciais.",
+    "5.2. Por depender de condições climáticas favoráveis (ausência de chuvas e ventos fortes para voo de drone e rastreio RTK GNSS), da liberação de acesso às propriedades, da entrega do cadastro completo de ocupantes e confrontantes pelo Advogado constituído e de alinhamentos técnicos com a Prefeitura de Jaboti/PR, a execução seguirá cronograma contínuo por etapas informado ao representante/Comissão de Moradores, sem fixação de prazo rígido em dias corridos.",
+    "5.3. O CONTRATANTE declara plena ciência de que a conclusão final do processo administrativo e a expedição das matrículas individuais dependem exclusivamente da agilidade dos moradores na entrega documental, dos trâmites internos da Prefeitura Municipal de Jaboti/PR e do Cartório de Registro de Imóveis de Tomazina/PR, não podendo eventual morosidade externa ser imputada ao CONTRATADO.",
+    "5.4. Autorização de Acesso e Sobrevoo: O CONTRATANTE autoriza expressamente a entrada do CONTRATADO e de sua equipe técnica em sua propriedade, bem como o sobrevoo com drone sobre toda a área e edificações, para fins exclusivos de medição topográfica dos limites do lote e levantamento das dimensões externas das construções e benfeitorias existentes.",
+    "5.5. Condição de Entrega Técnica: A entrega final das peças técnicas individuais assinadas (memorial descritivo e ART) fica expressamente condicionada à plena quitação dos valores previstos na Cláusula Terceira (ou confirmação integral da transação via cartão de crédito).",
+    "",
+    "CLÁUSULA SEXTA – DA RESCISÃO E DO FORO",
+    "6.1. Em caso de desistência imotivada por parte do CONTRATANTE após o início dos trabalhos de campo/mobilização, não haverá devolução dos valores já pagos, os quais servirão para amortizar os custos operacionais, deslocamentos e horas técnicas já despendidas.",
+    "6.2. As partes elegem o Foro da Comarca de Tomazina/PR (jurisdição do Município de Jaboti/PR) para dirimir quaisquer dúvidas oriundas deste contrato, renunciando a qualquer outro.",
+    "",
+    "E, por estarem justos e contratados, assinam o presente instrumento em 02 (duas) vias de igual teor e forma, na presença de 02 (duas) testemunhas, conferindo-lhe força de título executivo extrajudicial (art. 784, III, do Código de Processo Civil).",
+    "",
+    "{{LOCAL_DATA}}.",
+    "",
+    "",
+    "________________________________________________________________________",
+    "CONTRATANTE: {{CLIENTE_NOME}}",
+    "CPF: {{CLIENTE_CPF}}",
+    "",
+    "",
+    "________________________________________________________________________",
+    "CONTRATADO: Eng. Civil Claudinei Aparecido do Nascimento",
+    "CREA/SP nº 5062270854/D – Credenciado INCRA nº WFSP",
+    "",
+    "TESTEMUNHAS:",
+    "",
+    "1.  ____________________________________________________________________",
+    "    Nome: ______________________________________________________________",
+    "    CPF: _______________________________________________________________",
+    "",
+    "2.  ____________________________________________________________________",
+    "    Nome: ______________________________________________________________",
+    "    CPF: _______________________________________________________________"
+  ].join("\n");
+
+var db = JSON.parse(localStorage.getItem('docgen_db')) || {
     perfil: {
       nome: "CLAUDINEI APARECIDO DO NASCIMENTO",
       doc: "Engenheiro Civil – CREA SP-5062270854/D",
@@ -1141,5 +1175,180 @@
   }
 
   function salvarCliente() {
+    const nome = document.getElementById('ncNome').value.trim();
+    if (!nome) return alert("Informe o nome do cliente.");
 
+    const dados = {
+      id: clienteEditandoId || Date.now(),
+      nome,
+      cpf: document.getElementById('ncCpf').value,
+      rg: document.getElementById('ncRg').value,
+      nasc: document.getElementById('ncNasc').value,
+      civil: document.getElementById('ncCivil').value,
+      conjuge: document.getElementById('ncConjuge').value,
+      prof: document.getElementById('ncProf').value,
+      lote: document.getElementById('ncLote').value,
+      area: document.getElementById('ncArea').value,
+      email: document.getElementById('ncEmail').value,
+      tel: document.getElementById('ncTel').value,
+      end: document.getElementById('ncEnd').value,
+      extras: lerCamposExtras('clienteExtras')
+    };
+
+    if (clienteEditandoId) {
+      const idx = db.clientes.findIndex(x => x.id === clienteEditandoId);
+      db.clientes[idx] = dados;
+    } else {
+      db.clientes.push(dados);
+    }
+
+    limparFormCliente();
+    salvarDB();
+    renderizarClientes();
+  }
+
+  function editarCliente(id) {
+    const c = db.clientes.find(x => x.id === id);
+    if (!c) return;
+    clienteEditandoId = id;
+    document.getElementById('tituloFormCliente').innerText = "✏️ Editando Cliente: " + c.nome;
+    document.getElementById('btnCancelarEdicaoCliente').style.display = 'inline-flex';
+    document.getElementById('ncNome').value = c.nome || '';
+    document.getElementById('ncCpf').value = c.cpf || '';
+    document.getElementById('ncRg').value = c.rg || '';
+    document.getElementById('ncNasc').value = c.nasc || '';
+    document.getElementById('ncCivil').value = c.civil || '';
+    document.getElementById('ncConjuge').value = c.conjuge || '';
+    document.getElementById('ncProf').value = c.prof || '';
+    document.getElementById('ncLote').value = c.lote || '';
+    document.getElementById('ncArea').value = c.area || '';
+    document.getElementById('ncEmail').value = c.email || '';
+    document.getElementById('ncTel').value = c.tel || '';
+    document.getElementById('ncEnd').value = c.end || '';
+
+    const container = document.getElementById('clienteExtras');
+    container.innerHTML = '';
+    if (c.extras) c.extras.forEach(ex => adicionarCampoExtra('clienteExtras', ex.chave, ex.valor));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function limparFormCliente() {
+    clienteEditandoId = null;
+    document.getElementById('tituloFormCliente').innerText = "Cadastrar Novo Cliente";
+    document.getElementById('btnCancelarEdicaoCliente').style.display = 'none';
+    ['ncNome','ncCpf','ncRg','ncNasc','ncCivil','ncConjuge','ncProf','ncLote','ncArea','ncEmail','ncTel','ncEnd'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('clienteExtras').innerHTML = '';
+  }
+
+  function renderizarClientes() {
+    const filtro = (document.getElementById('buscaCliente')?.value || '').toLowerCase();
+    const tbody = document.getElementById('tabelaClientes');
+    const filtrados = db.clientes.filter(c =>
+      c.nome.toLowerCase().includes(filtro) ||
+      (c.cpf && c.cpf.toLowerCase().includes(filtro)) ||
+      (c.lote && c.lote.toLowerCase().includes(filtro))
+    );
+
+    tbody.innerHTML = filtrados.map(c => {
+      return '<tr>' +
+        '<td><strong>' + c.nome + '</strong><br><span style="font-size:11px; color:var(--muted);">' + (c.prof || '') + '</span></td>' +
+        '<td>' + (c.lote ? 'Lote ' + c.lote : '-') + '<br><span style="font-size:11px; color:var(--muted);">' + (c.area ? c.area + ' m²' : '') + '</span></td>' +
+        '<td>CPF: ' + (c.cpf || '-') + '<br><span style="font-size:11px; color:var(--muted);">RG: ' + (c.rg || '-') + '</span></td>' +
+        '<td>' + (c.tel || '') + '<br><span style="font-size:11px; color:var(--muted);">' + (c.email || '') + '</span></td>' +
+        '<td><button class="action-icon" title="Editar" onclick="editarCliente(' + c.id + ')">✏️</button> <button class="action-icon delete" title="Apagar" onclick="apagarCliente(' + c.id + ')">🗑️</button></td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  function apagarCliente(id) {
+    abrirModal("⚠️ Remover Cliente", "Deseja excluir este cliente da sua lista salva?", false, "", () => {
+      db.clientes = db.clientes.filter(x => x.id !== id);
+      salvarDB(); renderizarClientes();
+    }, true);
+  }
+
+  function carregarPerfilForm() {
+    document.getElementById('pNome').value = db.perfil.nome;
+    document.getElementById('pDoc').value = db.perfil.doc;
+    document.getElementById('pQualificacao').value = db.perfil.qualificacao;
+    document.getElementById('pLogoUrl').value = db.perfil.logo;
+    document.getElementById('pRodape').value = db.perfil.rodape;
+  }
+
+  function uploadLogo(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => { document.getElementById('pLogoUrl').value = reader.result; };
+    reader.readAsDataURL(file);
+  }
+
+  function salvarPerfil() {
+    db.perfil = {
+      nome: document.getElementById('pNome').value,
+      doc: document.getElementById('pDoc').value,
+      qualificacao: document.getElementById('pQualificacao').value,
+      logo: document.getElementById('pLogoUrl').value,
+      cabecalho: document.getElementById('pNome').value,
+      rodape: document.getElementById('pRodape').value
+    };
+    salvarDB();
+    alert("Configurações salvas e sincronizadas!");
+  }
+
+  function abrirModalBackup() {
+    document.getElementById('modalBackup').style.display = 'flex';
+  }
+
+  function exportarBackup() {
+    const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'backup-meuscontratos-' + new Date().toISOString().slice(0,10) + '.json';
+    a.click();
+  }
+
+  function importarBackup(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const dados = JSON.parse(reader.result);
+        if (!dados.pastas || !dados.clientes) throw new Error("Arquivo inválido");
+        db = dados;
+        salvarDB();
+        document.getElementById('modalBackup').style.display = 'none';
+        alert('Backup restaurado com sucesso! (' + db.clientes.length + ' clientes e ' + db.pastas.length + ' pastas carregados)');
+        mudarTela('home');
+      } catch (err) {
+        alert("Erro ao ler o arquivo. Certifique-se de selecionar um backup .JSON válido gerado pelo app.");
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  }
+
+  function abrirModal(titulo, texto, comInput, valorInput, callback, perigo = false) {
+    document.getElementById('modalTitulo').innerText = titulo;
+    document.getElementById('modalTexto').innerText = texto;
+    const inp = document.getElementById('modalInput');
+    inp.style.display = comInput ? 'block' : 'none';
+    inp.value = valorInput;
+    const btn = document.getElementById('modalConfirmar');
+    btn.className = perigo ? 'btn btn-danger' : 'btn btn-primary';
+    btn.onclick = () => { callback(inp.value); fecharModal(); };
+    document.getElementById('modalBox').style.display = 'flex';
+  }
+
+  function fecharModal() {
+    document.getElementById('modalBox').style.display = 'none';
+  }
+
+  renderizarPastas();
+  atualizarContadores();
+</script>
+
+</body>
+</html>
 
