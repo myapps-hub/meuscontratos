@@ -1017,8 +1017,9 @@ var db = JSON.parse(localStorage.getItem('docgen_db')) || {
 
     if (op === 'OP2') {
       const p = Number(document.getElementById('cParcelas').value);
-      if (p > 0 && p <= 10) {
-        document.getElementById('cValorParcela').value = (3500 / p).toFixed(2).replace('.', ',');
+      const campoVal = document.getElementById('cValorParcela');
+      if (!campoVal.value.trim() && p > 0 && p <= 10) {
+        campoVal.value = (3500 / p).toFixed(2).replace('.', ',');
       }
     }
     if (op === 'ESP' && !document.getElementById('cEspArea').value) {
