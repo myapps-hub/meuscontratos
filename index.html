@@ -1046,18 +1046,37 @@ var db = JSON.parse(localStorage.getItem('docgen_db')) || {
       document.getElementById('cEmail').value = c.email || '';
       document.getElementById('cTel').value = c.tel || '';
       document.getElementById('cEnd').value = c.end || '';
+
+      document.getElementById('cPagOpcao').value = c.pagOpcao || '';
+      document.getElementById('cParcelas').value = c.parcelas || '';
+      document.getElementById('cValorParcela').value = c.valorParcela || '';
+      document.getElementById('cDiaComissao').value = c.diaComissao || '';
+      document.getElementById('cEspArea').value = c.espArea || '';
+      document.getElementById('cEspValor').value = c.espValor || '';
+      document.getElementById('cEspExtenso').value = c.espExtenso || '';
+      document.getElementById('cEspForma').value = c.espForma || '';
+
       if (c.extras && c.extras.length) {
         c.extras.forEach(ex => adicionarCampoExtra('geradorExtras', ex.chave, ex.valor));
       }
-      atualizarPreview();
+      atualizarDetalhesPagamento();
+    } else {
+      ['cNome','cCpf','cRg','cNasc','cCivil','cConjuge','cProf','cLote','cArea','cEmail','cTel','cEnd',
+       'cPagOpcao','cParcelas','cValorParcela','cDiaComissao','cEspArea','cEspValor','cEspExtenso','cEspForma'
+      ].forEach(id => document.getElementById(id).value = '');
+      atualizarDetalhesPagamento();
     }
   }
 
   function salvarClienteRapido() {
     const nome = document.getElementById('cNome').value.trim();
     if (!nome) return alert("Preencha pelo menos o Nome do Cliente para salvar.");
-    db.clientes.push({
-      id: Date.now(),
+
+    const selId = Number(document.getElementById('selCliente').value);
+    const existente = selId ? db.clientes.find(x => x.id === selId) : null;
+
+    const dadosCliente = {
+      id: existente ? existente.id : Date.now(),
       nome,
       cpf: document.getElementById('cCpf').value,
       rg: document.getElementById('cRg').value,
@@ -1070,11 +1089,28 @@ var db = JSON.parse(localStorage.getItem('docgen_db')) || {
       email: document.getElementById('cEmail').value,
       tel: document.getElementById('cTel').value,
       end: document.getElementById('cEnd').value,
+      pagOpcao: document.getElementById('cPagOpcao').value,
+      parcelas: document.getElementById('cParcelas').value,
+      valorParcela: document.getElementById('cValorParcela').value,
+      diaComissao: document.getElementById('cDiaComissao').value,
+      espArea: document.getElementById('cEspArea').value,
+      espValor: document.getElementById('cEspValor').value,
+      espExtenso: document.getElementById('cEspExtenso').value,
+      espForma: document.getElementById('cEspForma').value,
       extras: lerCamposExtras('geradorExtras')
-    });
+    };
+
+    if (existente) {
+      const idx = db.clientes.findIndex(x => x.id === existente.id);
+      db.clientes[idx] = dadosCliente;
+    } else {
+      db.clientes.push(dadosCliente);
+    }
+
     salvarDB();
     iniciarGerador();
-    alert('Cliente "' + nome + '" salvo na sua lista e sincronizado na nuvem!');
+    document.getElementById('selCliente').value = dadosCliente.id;
+    alert('Dados e condição de pagamento de "' + nome + '" salvos exclusivamente para este cliente!');
   }
 
   function atualizarPreview() {
@@ -1179,7 +1215,10 @@ var db = JSON.parse(localStorage.getItem('docgen_db')) || {
     const nome = document.getElementById('ncNome').value.trim();
     if (!nome) return alert("Informe o nome do cliente.");
 
+    const anterior = clienteEditandoId ? (db.clientes.find(x => x.id === clienteEditandoId) || {}) : {};
+
     const dados = {
+      ...anterior,
       id: clienteEditandoId || Date.now(),
       nome,
       cpf: document.getElementById('ncCpf').value,
