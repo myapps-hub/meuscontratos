@@ -140,24 +140,26 @@
       padding: 28px; width: 100%; max-width: 390px; box-shadow: 0 10px 25px rgba(0,0,0,0.06);
     }
 
+    #checklistPrintArea { display: none; }
+    .chk-table { width: 100%; border-collapse: collapse; font-size: 8.5pt; font-family: Arial, sans-serif; }
+    .chk-table th { background: #1e293b; color: #ffffff; padding: 6px 5px; text-align: left; font-size: 8pt; border: 1px solid #334155; }
+    .chk-table td { padding: 5px; border: 1px solid #cbd5e1; vertical-align: top; line-height: 1.3; }
+    .chk-table tr:nth-child(even) { background: #f8fafc; }
+    .falta-tag { color: #dc2626; font-weight: 700; font-size: 7.5pt; }
+
     @media print {
-      @page { size: A4; margin: 12mm 15mm 12mm 15mm; }
+      @page { size: A4; margin: 10mm 12mm 10mm 12mm; }
       body { background: white; }
       header, .no-print, #authScreen { display: none !important; }
       .container { margin: 0; padding: 0; max-width: 100%; }
+      body.printing-checklist .a4-preview,
+      body.printing-checklist .view { display: none !important; }
+      body.printing-checklist #checklistPrintArea { display: block !important; }
       .a4-preview {
-        box-shadow: none;
-        margin: 0;
-        width: 100%;
-        min-height: auto;
-        padding: 0;
-        font-size: 10pt;
-        line-height: 1.45;
+        box-shadow: none; margin: 0; width: 100%; min-height: auto;
+        padding: 0; font-size: 10pt; line-height: 1.45;
       }
-      .doc-footer {
-        margin-top: 18px;
-        padding-top: 6px;
-      }
+      .doc-footer { margin-top: 18px; padding-top: 6px; }
     }
   </style>
 </head>
@@ -253,6 +255,7 @@
       <span id="tituloPastaAberta">Pasta</span>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn btn-cancel" onclick="mudarTela('home')">← Voltar</button>
+               <button class="btn btn-success" onclick="gerarChecklistClientesPDF()">📋 Checklist Clientes (PDF)</button>
         <button class="btn btn-primary" onclick="novoModelo()">+ Novo Modelo nesta Pasta</button>
       </div>
     </div>
@@ -295,6 +298,7 @@
         <span class="var-tag" onclick="inserirVar('{{ESP_VALOR}}')">{{ESP_VALOR}}</span>
         <span class="var-tag" onclick="inserirVar('{{ESP_EXTENSO}}')">{{ESP_EXTENSO}}</span>
         <span class="var-tag" onclick="inserirVar('{{ESP_FORMA}}')">{{ESP_FORMA}}</span>
+        <span class="var-tag" onclick="inserirVar('{{RESUMO_PROPOSTA}}')">{{RESUMO_PROPOSTA}}</span>
         <span class="var-tag" onclick="inserirVar('{{LOCAL_DATA}}')">{{LOCAL_DATA}}</span>
         <span class="var-tag" onclick="inserirVar('{{MEUS_DADOS}}')">{{MEUS_DADOS}}</span>
       </div>
@@ -391,10 +395,37 @@
           <div><label>Metragem Específica (m²)</label><input type="text" id="cEspArea" placeholder="Ex: 9.900" oninput="atualizarPreview()"></div>
           <div><label>Valor Total Ajustado (R$)</label><input type="text" id="cEspValor" placeholder="Ex: 5.500,00" oninput="atualizarPreview()"></div>
           <div><label>Valor por Extenso</label><input type="text" id="cEspExtenso" placeholder="Ex: cinco mil e quinhentos reais" oninput="atualizarPreview()"></div>
-          <div><label>Forma de Pagamento Acordada</label><input type="text" id="cEspForma" placeholder="Ex: à vista via PIX no ato da assinatura" oninput="atualizarPreview()"></div>
+                    <div><label>Forma de Pagamento Acordada</label><input type="text" id="cEspForma" placeholder="Ex: à vista via PIX no ato da assinatura" oninput="atualizarPreview()"></div>
+        </div>
+
+        <div style="margin-top:12px; padding-top:12px; border-top:1px dashed #cbd5e1;">
+          <div style="font-size:11px; font-weight:700; color:var(--accent); text-transform:uppercase; margin-bottom:8px;">
+            Resumo Personalizado da Proposta (Opcional — aparece ao final do item B)
+          </div>
+          <div class="form-grid" style="margin-bottom:0;">
+            <div>
+              <label>Forma de Pagamento</label>
+              <select id="cResForma" onchange="atualizarPreview()">
+                <option value="">-- Não exibir resumo --</option>
+                <option value="Pagamento À Vista">Pagamento À Vista</option>
+                <option value="Pagamento a Prazo">Pagamento a Prazo</option>
+              </select>
+            </div>
+            <div>
+              <label>Área do Terreno (m²)</label>
+              <input type="text" id="cResArea" placeholder="Ex: 1.000,00" oninput="atualizarPreview()">
+            </div>
+            <div>
+              <label>Valor Total (R$)</label>
+              <input type="text" id="cResValor" placeholder="Ex: 3.000,00" oninput="atualizarPreview()">
+            </div>
+            <div>
+              <label>Parcelas (Quant. x R$) — se a prazo</label>
+              <input type="text" id="cResParcelas" placeholder="Ex: 10 x R$ 350,00" oninput="atualizarPreview()">
+            </div>
+          </div>
         </div>
       </div>
-
       <div style="margin-top:10px; border-top:1px solid var(--border); padding-top:12px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <label style="margin:0;">Informações Complementares Extras (Opcional)</label>
@@ -710,6 +741,7 @@
     "{{CHK_F1}} FAIXA 1 – Área até 2.500 m²: Valor líquido final à vista de R$ 2.500,00 (dois mil e quinhentos reais), quitado no ato da assinatura.",
     "{{CHK_F2}} FAIXA 2 – Área até 2.000 m²: Valor líquido final à vista de R$ 2.000,00 (dois mil reais), quitado no ato da assinatura.",
     "{{CHK_F3}} FAIXA 3 – Área até 1.500 m² (ou inferior): Valor líquido final à vista de R$ 1.500,00 (mil e quinhentos reais), quitado no ato da assinatura (valor mínimo fixado em razão do custo operacional básico para elaboração dos projetos e memoriais individuais).",
+    "{{RESUMO_PROPOSTA}}",
     "",
     "C) ÁREAS SUPERIORES A 5.000 m² (ORÇAMENTO ESPECÍFICO):",
     "{{CHK_ESP}} ÁREA ESPECÍFICA ({{ESP_AREA}} m²): Valor total ajustado de R$ {{ESP_VALOR}} ({{ESP_EXTENSO}}), na forma de pagamento: {{ESP_FORMA}}.",
@@ -1056,6 +1088,10 @@ var db = JSON.parse(localStorage.getItem('docgen_db')) || {
       document.getElementById('cEspValor').value = c.espValor || '';
       document.getElementById('cEspExtenso').value = c.espExtenso || '';
       document.getElementById('cEspForma').value = c.espForma || '';
+      document.getElementById('cResForma').value = c.resForma || '';
+      document.getElementById('cResArea').value = c.resArea || '';
+      document.getElementById('cResValor').value = c.resValor || '';
+      document.getElementById('cResParcelas').value = c.resParcelas || '';
 
       if (c.extras && c.extras.length) {
         c.extras.forEach(ex => adicionarCampoExtra('geradorExtras', ex.chave, ex.valor));
@@ -1063,7 +1099,8 @@ var db = JSON.parse(localStorage.getItem('docgen_db')) || {
       atualizarDetalhesPagamento();
     } else {
       ['cNome','cCpf','cRg','cNasc','cCivil','cConjuge','cProf','cLote','cArea','cEmail','cTel','cEnd',
-       'cPagOpcao','cParcelas','cValorParcela','cDiaComissao','cEspArea','cEspValor','cEspExtenso','cEspForma'
+            'cPagOpcao','cParcelas','cValorParcela','cDiaComissao','cEspArea','cEspValor','cEspExtenso','cEspForma',
+       'cResForma','cResArea','cResValor','cResParcelas'
       ].forEach(id => document.getElementById(id).value = '');
       atualizarDetalhesPagamento();
     }
@@ -1098,6 +1135,10 @@ var db = JSON.parse(localStorage.getItem('docgen_db')) || {
       espValor: document.getElementById('cEspValor').value,
       espExtenso: document.getElementById('cEspExtenso').value,
       espForma: document.getElementById('cEspForma').value,
+      resForma: document.getElementById('cResForma').value,
+      resArea: document.getElementById('cResArea').value,
+      resValor: document.getElementById('cResValor').value,
+      resParcelas: document.getElementById('cResParcelas').value,
       extras: lerCamposExtras('geradorExtras')
     };
 
@@ -1173,6 +1214,20 @@ var db = JSON.parse(localStorage.getItem('docgen_db')) || {
     const espForma = (op === 'ESP' && document.getElementById('cEspForma').value.trim())
       ? document.getElementById('cEspForma').value.trim() : '______________________________________';
 
+    const resForma = document.getElementById('cResForma').value.trim();
+    const resArea = document.getElementById('cResArea').value.trim();
+    const resValor = document.getElementById('cResValor').value.trim();
+    const resParcelas = document.getElementById('cResParcelas').value.trim();
+    let resumoPropTexto = '';
+    if (resForma || resValor || resArea || resParcelas) {
+      const partes = [];
+      if (resArea) partes.push('Área do Terreno: ' + resArea + ' m²');
+      if (resForma) partes.push(resForma);
+      if (resValor) partes.push('Valor Total: R$ ' + resValor);
+      if (resParcelas) partes.push('Parcelas: ' + resParcelas);
+      resumoPropTexto = '\n**RESUMO DA PROPOSTA:** ' + partes.join(' | ') + '.\n';
+    }
+
     let texto = m.texto
       .replaceAll('{{CLIENTE_NOME}}', document.getElementById('cNome').value || '________________________________________________')
       .replaceAll('{{CLIENTE_CPF}}', document.getElementById('cCpf').value || '__________________________')
@@ -1203,6 +1258,7 @@ var db = JSON.parse(localStorage.getItem('docgen_db')) || {
       .replaceAll('{{ESP_VALOR}}', espValor)
       .replaceAll('{{ESP_EXTENSO}}', espExtenso)
       .replaceAll('{{ESP_FORMA}}', espForma)
+      .replaceAll('{{RESUMO_PROPOSTA}}', resumoPropTexto)
       .replaceAll('{{LOCAL_DATA}}', document.getElementById('cLocalData').value || 'Jaboti/PR, ____ de ______________ de 202__')
       .replaceAll('{{MEUS_DADOS}}', db.perfil.qualificacao);
 
@@ -1389,7 +1445,94 @@ var db = JSON.parse(localStorage.getItem('docgen_db')) || {
   renderizarPastas();
   atualizarContadores();
 </script>
+<div id="checklistPrintArea"></div>
 
+<script>
+  function resumirPagamentoCliente(c) {
+    if (c.resForma || c.resValor) {
+      return (c.resForma || '') + (c.resValor ? ' - R$ ' + c.resValor : '') + (c.resParcelas ? ' (' + c.resParcelas + ')' : '');
+    }
+    const mapa = {
+      OP1: 'À Vista - R$ 3.000,00',
+      OP2: 'Cartão - R$ 3.500,00 (' + (c.parcelas || '10') + 'x R$ ' + (c.valorParcela || '350,00') + ')',
+      OP3: 'Cartão >10x - R$ 3.500,00 (' + (c.parcelas || '?') + 'x)',
+      OP4: 'Comissão - 10x R$ 390,00 (Dia ' + (c.diaComissao || '__') + ')',
+      F1: 'Faixa 1 À Vista - R$ 2.500,00',
+      F2: 'Faixa 2 À Vista - R$ 2.000,00',
+      F3: 'Faixa 3 À Vista - R$ 1.500,00',
+      ESP: 'Específico (' + (c.espArea || '') + ' m²) - R$ ' + (c.espValor || '') + (c.espForma ? ' (' + c.espForma + ')' : '')
+    };
+    return mapa[c.pagOpcao] || '<span class="falta-tag">[Definir Pagamento]</span>';
+  }
+
+  function gerarChecklistClientesPDF() {
+    if (!db.clientes || db.clientes.length === 0) {
+      return alert('Nenhum cliente cadastrado ainda.');
+    }
+
+    const ordenados = [...db.clientes].sort((a, b) => {
+      const na = parseInt(a.lote) || 9999;
+      const nb = parseInt(b.lote) || 9999;
+      return na !== nb ? na - nb : a.nome.localeCompare(b.nome);
+    });
+
+    const pastaObj = db.pastas.find(x => x.id === pastaAtualId);
+    const tituloPasta = pastaObj ? pastaObj.nome : 'Geral';
+    const hoje = new Date().toLocaleDateString('pt-BR');
+
+    const linhas = ordenados.map(c => {
+      const faltas = [];
+      if (!c.area) faltas.push('Área');
+      if (!c.cpf) faltas.push('CPF');
+      if (!c.rg) faltas.push('RG');
+      if (!c.nasc) faltas.push('Nasc.');
+      if (!c.civil) faltas.push('Est. Civil');
+      if (!c.prof) faltas.push('Profissão');
+      if (!c.tel) faltas.push('Tel.');
+      if (!c.end) faltas.push('Endereço');
+
+      const alertaFalta = faltas.length
+        ? '<br><span class="falta-tag">⚠️ Falta: ' + faltas.join(', ') + '</span>'
+        : ' <span style="color:#16a34a; font-weight:700; font-size:7.5pt;">✔ Completo</span>';
+
+      return '<tr>' +
+        '<td style="text-align:center; font-weight:700;">' + (c.lote || '-') + '</td>' +
+        '<td style="text-align:right;">' + (c.area ? c.area + ' m²' : '-') + '</td>' +
+        '<td><strong>' + c.nome + '</strong>' +
+          (c.conjuge ? '<br><span style="font-size:7.5pt; color:#475569;">Cônjuge: ' + c.conjuge + '</span>' : '') +
+          alertaFalta +
+        '</td>' +
+        '<td>CPF: ' + (c.cpf || '-') + '<br>RG: ' + (c.rg || '-') + '<br>Nasc: ' + (c.nasc || '-') + '</td>' +
+        '<td>' + (c.civil || '-') + '<br>' + (c.prof || '-') + '</td>' +
+        '<td>' + (c.tel || '-') + (c.email ? '<br>' + c.email : '') + '<br><span style="font-size:7.5pt; color:#475569;">' + (c.end || '-') + '</span></td>' +
+        '<td>' + resumirPagamentoCliente(c) + '</td>' +
+      '</tr>';
+    }).join('');
+
+    const area = document.getElementById('checklistPrintArea');
+    area.innerHTML =
+      '<div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #1e293b; padding-bottom:6px; margin-bottom:10px;">' +
+        '<div><strong style="font-size:12pt;">CHECKLIST DE CONFERÊNCIA DE CLIENTES</strong><br><span style="font-size:8.5pt; color:#475569;">Pasta: ' + tituloPasta + ' • Total: ' + ordenados.length + ' cliente(s)</span></div>' +
+        '<div style="text-align:right; font-size:8pt; color:#475569;">Emitido em ' + hoje + '<br>' + (db.perfil.nome || '') + '</div>' +
+      '</div>' +
+      '<table class="chk-table">' +
+        '<thead><tr>' +
+          '<th style="width:42px; text-align:center;">Lote</th>' +
+          '<th style="width:65px; text-align:right;">Área</th>' +
+          '<th>Cliente / Cônjuge / Pendências</th>' +
+          '<th style="width:125px;">Documentos</th>' +
+          '<th style="width:95px;">Qualificação</th>' +
+          '<th>Contato & Endereço</th>' +
+          '<th style="width:145px;">Pagamento</th>' +
+        '</tr></thead>' +
+        '<tbody>' + linhas + '</tbody>' +
+      '</table>';
+
+    document.body.classList.add('printing-checklist');
+    window.print();
+    document.body.classList.remove('printing-checklist');
+  }
+</script>
 </body>
 </html>
 
